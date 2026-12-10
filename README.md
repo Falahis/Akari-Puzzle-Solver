@@ -229,6 +229,9 @@ Akari_Puzzle_Solver/
 ├── docs/
 │   └── ARCHITECTURE.md          # encoding, file format, interfaces (read this)
 │
+├── pseudocode/                  # one file per algorithm (and its variants)
+│   └── backtracking.md
+│
 ├── puzzles/
 │   ├── puzzle_01.txt
 │   └── puzzle_01.solution.txt   # reference solution (tests only)
@@ -252,7 +255,8 @@ Akari_Puzzle_Solver/
 │   └── static/                  # index.html, app.js, style.css
 │
 ├── tests/
-│   └── test_foundation.py
+│   ├── test_foundation.py
+│   └── test_backtracking.py
 │
 ├── experiments/
 │   ├── comparison.py

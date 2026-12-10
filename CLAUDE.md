@@ -39,7 +39,10 @@ python main.py dashboard [--port 8000]          # web dashboard
 ## Status
 
 Foundation done: encoding, board, validator, registry, recorder, runner,
-dashboard (single + side-by-side compare mode), matplotlib visualization, tests. `backtracking`, `genetic` and
-`memetic` are registered stubs (`NotImplementedError`). `demo_greedy` is a
+dashboard (single + side-by-side compare mode), matplotlib visualization, tests.
+Phase 3 started: category "Backtracking" has variant 1 `backtracking`
+(row-major, prunes with `validator.broken_number_near`); further variants go
+in the same category and module. `genetic` and `memetic` are registered
+stubs (`NotImplementedError`). pseudocode/ holds one file per algorithm. `demo_greedy` is a
 pipeline demo, not a real solver. experiments/ is still empty (Phase 7).
 Follow README section 8 phase order.

@@ -6,7 +6,7 @@ Every algorithm is a plain function decorated with @register:
     from src.registry import register, AlgorithmOutput
 
     @register(key="backtracking", name="Backtracking Search",
-              category="Systematic Search",
+              category="Backtracking",
               description="Depth-first search with constraint pruning.")
     def solve(board, recorder, **params) -> AlgorithmOutput:
         state = board.blank_state()

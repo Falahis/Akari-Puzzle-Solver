@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from src.board import Board, Cell
-from src.encoding import BULB
+from src.encoding import BULB, EMPTY
 
 
 def _bulb_set(state: np.ndarray) -> set[Cell]:
@@ -61,6 +61,56 @@ def number_violations(board: Board, state: np.ndarray) -> dict[Cell, int]:
         if diff:
             out[cell] = diff
     return out
+
+
+# ---------------------------------------------------------------- search checks
+# Partial-state checks for algorithms that build a solution step by step
+# (Backtracking now, MA local search later). They answer "is this branch
+# already dead?", never "is this a solution?" (use validate() for that).
+
+def number_still_possible(board: Board, state: np.ndarray, cell: Cell,
+                          blocked=frozenset()) -> bool:
+    """Can numbered cell `cell` still end up with exactly its number of bulbs?
+
+    placed = bulbs already touching it
+    open   = touching white cells that could still take a bulb: EMPTY in the
+             state and not in `blocked` (cells the search has already decided
+             to leave without a bulb). LIT cells are never open: a bulb there
+             would see another bulb.
+
+    Dead (False) when placed > need (too many already) or
+    placed + open < need (not enough free neighbours left to ever reach it).
+    True only means "not broken yet": a later step can still break it.
+    """
+    need = board.numbered_cells[cell]
+    placed = open_ = 0
+    for n in board.adjacent_whites[cell]:
+        code = state[n]
+        if code == BULB:
+            placed += 1
+        elif code == EMPTY and n not in blocked:
+            open_ += 1
+    return placed <= need and placed + open_ >= need
+
+
+def broken_number_near(board: Board, state: np.ndarray, changed,
+                       blocked=frozenset()) -> Cell | None:
+    """After the white cells in `changed` changed (got a bulb, got lit, or
+    were blocked), return the first numbered neighbour of any of them that
+    can no longer be satisfied, or None if all of them are still possible.
+
+    Only numbers touching a changed cell can have changed status, so this is
+    the cheap check to run after every step of a search.
+    """
+    seen = set()
+    for white in changed:
+        for number in board.adjacent_numbers[white]:
+            if number in seen:
+                continue
+            seen.add(number)
+            if not number_still_possible(board, state, number, blocked):
+                return number
+    return None
 
 
 @dataclass

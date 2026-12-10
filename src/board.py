@@ -68,6 +68,9 @@ class Board:
         black_cells     list of all black cells (numbered or not)
         numbered_cells  {cell: required bulb count}
         adjacent_whites {numbered cell: list of orthogonal white neighbours}
+        adjacent_numbers {white cell: list of orthogonal numbered neighbours}
+                        (the numbers whose count can change when this cell
+                        gets a bulb, gets lit, or is ruled out by a search)
         visible         {white cell: tuple of OTHER white cells it can see in
                         its row/column until a black cell blocks the view}
     """
@@ -105,6 +108,10 @@ class Board:
             cell: [n for n in self.neighbors(cell) if self.is_white(n)]
             for cell in self.numbered_cells
         }
+        self.adjacent_numbers = {cell: [] for cell in self.white_cells}
+        for number, whites in self.adjacent_whites.items():
+            for white in whites:
+                self.adjacent_numbers[white].append(number)
         for cell, need in self.numbered_cells.items():
             if need > len(self.adjacent_whites[cell]):
                 raise ValueError(

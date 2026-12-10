@@ -106,7 +106,15 @@ represent bad states. Backtracking should check `state[cell] == EMPTY` first.
 
 It recomputes lighting from bulb positions and ignores stored LIT codes, so
 a stale state can never be judged valid. GA/MA fitness should be built on
-`total_violations` or its parts. Do not write rule checks inside an algorithm:
+`total_violations` or its parts.
+
+For searches that build a state step by step there are partial checks:
+`number_still_possible(board, state, cell, blocked)` (False when a numbered
+cell already has too many bulbs, or can no longer get enough because too few
+neighbours are still EMPTY and not in `blocked`) and
+`broken_number_near(board, state, changed, blocked)` (runs that check on the
+numbers next to the cells that just changed). They prove a branch is dead,
+never that it is alive. Do not write rule checks inside an algorithm:
 add a helper here instead (e.g. `adjacent_bulb_count`).
 
 ## 5. Algorithm registry (`src/registry.py`)
@@ -116,8 +124,8 @@ Each algorithm is one function plus metadata:
 ```python
 from src.registry import register, AlgorithmOutput
 
-@register(key="backtracking", name="Backtracking Search",
-          category="Systematic Search",
+@register(key="backtracking", name="Backtracking (basic)",
+          category="Backtracking",
           description="One sentence shown in the dashboard.")
 def solve(board, recorder, **params) -> AlgorithmOutput:
     state = board.blank_state()
@@ -137,8 +145,10 @@ def solve(board, recorder, **params) -> AlgorithmOutput:
 - Do not time yourself; the runner does it.
 - New module? Add it to `ALGORITHM_MODULES` in `src/registry.py`.
 
-Registered now: `backtracking`, `genetic`, `memetic` (stubs that raise
-`NotImplementedError`, shown as "not implemented" in the UI) and
+Registered now: `backtracking` (category "Backtracking", variant 1: row-major
+search with number pruning; pseudocode in `pseudocode/backtracking.md`),
+`genetic`, `memetic` (stubs that raise `NotImplementedError`, shown as
+"not implemented" in the UI) and
 `demo_greedy` (a tiny working example used to test the pipeline; usually
 does not solve).
 
