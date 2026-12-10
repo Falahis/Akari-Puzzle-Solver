@@ -1,0 +1,12 @@
+# Reference solution for puzzle_01, transcribed from image.png (right-hand grid).
+# Same format as the puzzle file plus  * = bulb.  Used by tests only, never by solvers.
+X * . X * . . . . X
+. . . * . . . X . .
+* 3 * . . . 0 . . *
+. * 2 . . X . . . 1
+. . . 1 0 X * . . .
+. . . * 1 X X * . .
+X . * . 2 * . 2 * .
+* . . X * . . . X *
+. . 1 . . . . . * .
+0 . * . . . 1 * . 0

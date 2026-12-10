@@ -1,0 +1,13 @@
+# Akari puzzle 01 (10x10), transcribed from image.png (assignment sheet).
+# Format: one row per line.  .  = white cell   X = black cell   0-4 = numbered black cell
+# Lines starting with '#' are comments; spaces between cells are ignored.
+X . . X . . . . . X
+. . . . . . . X . .
+. 3 . . . . 0 . . .
+. . 2 . . X . . . 1
+. . . 1 0 X . . . .
+. . . . 1 X X . . .
+X . . . 2 . . 2 . .
+. . . X . . . . X .
+. . 1 . . . . . . .
+0 . . . . . 1 . . 0

@@ -221,22 +221,38 @@ The current project structure is:
 ```text
 Akari_Puzzle_Solver/
 │
-├── main.py
+├── main.py                      # CLI: list / run / dashboard
 ├── README.md
-├── CLAUDE.md
+├── CLAUDE.md                    # short guide for AI assistants
 ├── requirements.txt
 │
+├── docs/
+│   └── ARCHITECTURE.md          # encoding, file format, interfaces (read this)
+│
 ├── puzzles/
-│   └── puzzle_01.txt
+│   ├── puzzle_01.txt
+│   └── puzzle_01.solution.txt   # reference solution (tests only)
 │
 ├── src/
 │   ├── __init__.py
+│   ├── encoding.py              # integer cell codes shared by everything
 │   ├── board.py
 │   ├── validator.py
+│   ├── registry.py              # @register: name + category + solve function
+│   ├── recorder.py              # step snapshots for the visual replay
+│   ├── runner.py                # times a run, validates, returns RunResult
 │   ├── backtracking.py
 │   ├── genetic_algorithm.py
 │   ├── memetic_algorithm.py
+│   ├── demo_greedy.py           # pipeline demo, not a real solver
 │   └── visualization.py
+│
+├── dashboard/
+│   ├── server.py                # stdlib web server + JSON API
+│   └── static/                  # index.html, app.js, style.css
+│
+├── tests/
+│   └── test_foundation.py
 │
 ├── experiments/
 │   ├── comparison.py
@@ -247,6 +263,34 @@ Akari_Puzzle_Solver/
     ├── ga_results.csv
     └── ma_results.csv
 ```
+
+### How to Run
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+python -m unittest discover -s tests -t . -v   # run the tests
+python main.py list                            # show registered algorithms
+python main.py run demo_greedy --png out.png   # run one algorithm from the CLI
+python main.py dashboard                       # open http://127.0.0.1:8000
+```
+
+### Cell Encoding
+
+Every algorithm works on the same `int8` NumPy grid:
+
+| Code | Meaning |
+|---|---|
+| `0` – `4` | Numbered black cell (required adjacent bulbs) |
+| `-1` | Black cell without a number |
+| `-2` | Empty white cell |
+| `-3` | Illuminated white cell |
+| `-4` | White cell containing a bulb |
+
+See `docs/ARCHITECTURE.md` for the puzzle file format, the algorithm
+interface (name, category, solve function), step recording, timing and the
+dashboard.
 
 ### File Responsibilities
 
