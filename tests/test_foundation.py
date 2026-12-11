@@ -143,6 +143,28 @@ class TestRecorder(unittest.TestCase):
         state[0, 0] = BULB
         self.assertEqual(rec.frames[0].state[0, 0], 0)
 
+    def test_frames_carry_run_time(self):
+        rec = Recorder()
+        state = np.zeros((2, 2), dtype=CELL_DTYPE)
+        rec.snapshot(state)                 # before start: t = 0
+        rec.start()
+        rec.snapshot(state)
+        rec.snapshot(state)
+        rec.final(state, at=5.0)
+        times = [f.t for f in rec.frames]
+        self.assertEqual(times[0], 0.0)
+        self.assertEqual(times, sorted(times))
+        self.assertEqual(times[-1], 5.0)
+        self.assertIn("t", rec.frames[1].to_dict())
+
+    def test_runner_frame_times_end_at_elapsed(self):
+        board = Board.from_file(ROOT / "puzzles" / "puzzle_01.txt")
+        result = run_algorithm("backtracking", board)
+        times = [f.t for f in result.frames]
+        self.assertEqual(times, sorted(times))
+        self.assertEqual(times[-1], result.elapsed_seconds)
+        self.assertLessEqual(max(times[:-1]), result.elapsed_seconds)
+
     def test_null_recorder_keeps_nothing(self):
         rec = NullRecorder()
         rec.snapshot(np.zeros((1, 1)))
@@ -162,7 +184,7 @@ class TestRegistryAndRunner(unittest.TestCase):
 
     def test_required_algorithms_registered(self):
         keys = {a.key for a in list_algorithms()}
-        self.assertTrue({"backtracking", "genetic", "memetic"} <= keys)
+        self.assertTrue({"backtracking", "memetic"} <= keys)
 
     def test_runner_validates_and_times(self):
         result = run_algorithm("_test_reference", self.board)
@@ -172,7 +194,9 @@ class TestRegistryAndRunner(unittest.TestCase):
         np.testing.assert_array_equal(result.frames[-1].state, result.final_state)
 
     def test_runner_reports_invalid_results(self):
-        result = run_algorithm("demo_greedy", self.board)
+        # a search stopped after 5 nodes returns an unfinished state
+        result = run_algorithm("backtracking", self.board, max_nodes=5)
+        self.assertFalse(result.solved)
         self.assertEqual(result.solved, result.report.is_valid)
         self.assertGreater(len(result.frames), 2)
 

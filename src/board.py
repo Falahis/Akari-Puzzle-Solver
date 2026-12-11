@@ -73,6 +73,8 @@ class Board:
                         gets a bulb, gets lit, or is ruled out by a search)
         visible         {white cell: tuple of OTHER white cells it can see in
                         its row/column until a black cell blocks the view}
+        segments        list of row and column runs of white cells between
+                        black cells / the border (at most one bulb each)
     """
 
     def __init__(self, grid: np.ndarray, name: str = "puzzle"):
@@ -121,6 +123,7 @@ class Board:
 
         self.visible = {cell: tuple(self._line_of_sight(cell))
                         for cell in self.white_cells}
+        self.segments = self._line_segments()
 
     # ------------------------------------------------------------ loading
     @classmethod
@@ -159,6 +162,23 @@ class Board:
                     is_white(int(self.grid[r, c])):
                 yield (r, c)
                 r, c = r + dr, c + dc
+
+    def _line_segments(self) -> list[tuple[Cell, ...]]:
+        """Maximal runs of white cells in one row or one column, cut by black
+        cells and the border. All bulbs in one segment see each other, so a
+        segment may hold at most one bulb. Single-cell runs are included."""
+        segments = []
+        for lines in ([[(r, c) for c in range(self.cols)] for r in range(self.rows)],
+                      [[(r, c) for r in range(self.rows)] for c in range(self.cols)]):
+            for line in lines:
+                run: list[Cell] = []
+                for cell in line + [None]:      # None closes the last run
+                    if cell is not None and self.is_white(cell):
+                        run.append(cell)
+                    elif run:
+                        segments.append(tuple(run))
+                        run = []
+        return segments
 
     # ------------------------------------------------------------ states
     def blank_state(self) -> np.ndarray:

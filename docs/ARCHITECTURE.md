@@ -83,6 +83,7 @@ validator accepts that solution.
 | `numbered_cells`                  | `{cell: required count}`                         |
 | `adjacent_whites[cell]`           | white neighbours of a numbered cell              |
 | `visible[cell]`                   | white cells a bulb at `cell` lights              |
+| `segments`                        | row/column runs of white cells (≤ 1 bulb each)   |
 | `blank_state()`                   | fresh writable state                             |
 | `place_bulb(state, cell)`         | set BULB and light its line of sight             |
 | `remove_bulb(state, cell)`        | remove and un-light cells no other bulb reaches  |
@@ -105,8 +106,12 @@ represent bad states. Backtracking should check `state[cell] == EMPTY` first.
 - `is_valid`, `total_violations` (unlit + conflicts + Σ|number diff|)
 
 It recomputes lighting from bulb positions and ignores stored LIT codes, so
-a stale state can never be judged valid. GA/MA fitness should be built on
-`total_violations` or its parts.
+a stale state can never be judged valid. GA/MA fitness is built on its
+parts (`number_violations`, `unlit_cells`) plus
+`overloaded_segments(board, state)` (`[(segment, bulbs)]` for every segment
+with 2+ bulbs; the GA penalises bulbs - 1 per segment). The MA repair also
+uses `bulb_would_overfill(board, state, cell)` (a bulb there would give a
+numbered neighbour too many).
 
 For searches that build a state step by step there are partial checks:
 `number_still_possible(board, state, cell, blocked)` (False when a numbered
@@ -145,12 +150,17 @@ def solve(board, recorder, **params) -> AlgorithmOutput:
 - Do not time yourself; the runner does it.
 - New module? Add it to `ALGORITHM_MODULES` in `src/registry.py`.
 
-Registered now: `backtracking` (category "Backtracking", variant 1: row-major
-search with number pruning; pseudocode in `pseudocode/backtracking.md`),
-`genetic`, `memetic` (stubs that raise `NotImplementedError`, shown as
-"not implemented" in the UI) and
-`demo_greedy` (a tiny working example used to test the pipeline; usually
-does not solve).
+Registered now (the only two shown in the dashboard and CLI):
+`backtracking` (category "Backtracking", variant 1: row-major search with
+number pruning; `pseudocode/backtracking.md`) and `memetic` (category
+"Evolutionary + Local Search": the GA loop through
+`genetic_algorithm.evolve(..., improve=repair)`, plus fixed-cell deduction
+and deterministic repair; `pseudocode/memetic.md`).
+
+The plain GA (`src/genetic_algorithm.py`, `pseudocode/genetic.md`) is
+deliberately NOT registered: it stays as the MA's base and can still be run
+from Python (`genetic_algorithm.solve(board, NullRecorder(), seed=1)`).
+The dashboard opens in Compare mode with Backtracking (A) vs MA (B).
 
 ## 6. Recording steps (`src/recorder.py`)
 
@@ -168,6 +178,23 @@ evenly. The runner always adds the initial puzzle as the first frame and the
 returned state as the last one. `NullRecorder` (used by
 `run_algorithm(..., record=False)` and the CLI) records nothing, for clean
 benchmark timing.
+
+Each frame also has `t`: seconds since `recorder.start()`, which the runner
+calls right before starting its timer (the initial frame has `t = 0`, the
+final one `t = elapsed_seconds`). The dashboard replays on this time axis.
+
+**Pause / stop.** `run_algorithm(..., control=RunControl())` lets another
+thread pause, resume or stop a run. The recorder calls
+`control.checkpoint()` at every `snapshot()`: while paused the algorithm
+waits there; after `stop()` it raises `RunStopped`, which the runner catches
+and turns into a normal result with the last snapshot's state and
+`stats["result"] = "stopped by user"`. Paused time is subtracted from
+`elapsed_seconds` and from frame times. Algorithms need no code for this;
+they only have to call `snapshot()` regularly, which they already do.
+There are no default limits: Backtracking runs until the search ends
+(`max_nodes=N` optional) and the MA until it solves the puzzle
+(`max_generations=N` optional); the plain GA keeps its 500-generation
+default.
 
 ## 7. Runner and timing (`src/runner.py`)
 
@@ -189,26 +216,37 @@ benchmark timing.
 `python main.py dashboard` starts `dashboard/server.py` (standard library
 `http.server`, no extra dependencies) at http://127.0.0.1:8000.
 
-- Toolbar: puzzle selector (from `puzzles/`), **Single / Compare** mode
-  switch, and one Run button.
-- Each algorithm lives in a *pane* (algorithm selector grouped by category,
-  timer, board, result). Single mode shows pane A; Compare mode shows panes
-  A and B side by side on the same puzzle. In `app.js` a pane is the `Pane`
-  class, built from the `<template id="pane-template">` in `index.html`.
-- **Run** posts to `/api/run` once per pane. In Compare mode A runs first,
-  then B (never at the same time, so neither timing is distorted). A live
-  counter ticks while waiting, then each timer shows the server-measured
-  `elapsed_seconds`. If one side fails (e.g. not implemented), the other
-  side still shows its result.
-- One shared playback bar (play/pause, step, scrub, speed) drives every
-  pane. In Compare mode, **Sync** chooses how the two replays line up:
-  *Same step* advances both one frame per tick, so the one that needed
-  fewer recorded steps finishes first. *Finish together* stretches both to
-  the same length so their paths can be compared. On each pane's final
-  frame, cells involved in violations are outlined in red.
-- Compare mode adds a comparison table (solved, time, iterations,
-  violations, bulbs, frames; the better value gets a ✓) and a one-line
-  verdict.
+- Top bar: puzzle selector, the **Generate** controls and one Run button.
+  Generate takes rows / cols (blank = random 6-14), black cells % and
+  constrained cells % (share of black cells with a number). It posts to
+  `/api/generate`, which calls `src/generator.py`; the new puzzle is kept
+  in `GENERATED_PUZZLES` (memory only, like the history), named
+  `gen_<rows>x<cols>_<n>`, added to the list and opened. The generator
+  builds a valid bulb layout first and reads the numbers off it, so every
+  generated puzzle is solvable; it may have several solutions.
+- Always two panes, A and B, side by side on the same puzzle (algorithm
+  selector, params field, timer, board, time lane, collapsible stats). In
+  `app.js` a pane is the `Pane` class, built from the
+  `<template id="pane-template">` in `index.html`.
+- **Run** posts to `/api/run` once per pane, A first, then B (never at the
+  same time, so neither timing is distorted). While one runs, **Pause /
+  Resume** and **Stop** (and Space) post to `/api/control`, which acts on
+  the server's `ACTIVE_CONTROL` (the RunControl of the run in progress).
+  Stop ends the current pane's run with the state it reached; the other
+  pane still runs.
+- **Replay by time, not by frame.** Every frame carries `t`, seconds since
+  its run started (`Recorder.start()` is called by the runner right before
+  its timer; the final frame gets `t = elapsed_seconds`). One shared clock
+  in algorithm seconds runs from 0 to the slower run's time; each board
+  shows its last frame with `t <= clock`, and its timer counts up to its own
+  run time and stops there. So the faster algorithm visibly finishes first,
+  in the true time ratio. The clock is slowed down so the whole axis plays
+  in "replay length" seconds (slider, default 8 s). Under each board a lane
+  shows that run's length on the shared axis. On the final frame, cells
+  involved in violations are outlined in red. Space plays / pauses.
+  Frame times include the small cost of copying snapshots (recording on).
+- A comparison table (solved, time, iterations, violations, bulbs, frames;
+  the better value gets a ✓) appears below once both runs finish.
 - **Session history**: every run's summary is stored in `SESSION_HISTORY`, a
   Python list in the server process. It is never saved to disk and
   disappears when the server stops (the "temporary until the session ends"
@@ -226,5 +264,6 @@ python -m unittest discover -s tests -t . -v
 
 `tests/test_foundation.py` covers parsing, encoding, lighting, the
 validator (with the reference solution), the recorder cap, the registry and
-the runner. Add a test file per algorithm (e.g. `tests/test_backtracking.py`)
+the runner. Each algorithm has a test file (`tests/test_backtracking.py`,
+`test_genetic.py`, `test_memetic.py`)
 that asserts the result is `solved` on `puzzle_01`.

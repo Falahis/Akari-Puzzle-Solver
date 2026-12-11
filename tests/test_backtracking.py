@@ -12,7 +12,7 @@ import numpy as np
 
 from src.board import Board
 from src.runner import run_algorithm
-from src.validator import broken_number_near, number_still_possible
+from src.validator import broken_number_near, is_solution, number_still_possible
 
 ROOT = Path(__file__).resolve().parent.parent
 PUZZLE = ROOT / "puzzles" / "puzzle_01.txt"
@@ -65,6 +65,16 @@ class TestBacktracking(unittest.TestCase):
         notes = [f.note for f in result.frames]
         self.assertTrue(any(n.startswith("place") for n in notes))
         self.assertTrue(any(n.startswith("backtrack") for n in notes))
+
+    def test_solves_the_bigger_puzzle_02(self):
+        # 14x14 generated puzzle; may have several solutions, so only the
+        # validator's verdict is checked (not equality with the file).
+        board = Board.from_file(ROOT / "puzzles" / "puzzle_02.txt")
+        reference = board.state_from_string(
+            (ROOT / "puzzles" / "puzzle_02.solution.txt").read_text())
+        self.assertTrue(is_solution(board, reference))
+        result = run_algorithm("backtracking", board, record=False)
+        self.assertTrue(result.solved)
 
     def test_reports_when_no_solution_exists(self):
         # The only white cell touches a 0, so nothing can ever light it.

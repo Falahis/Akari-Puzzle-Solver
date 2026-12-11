@@ -52,6 +52,27 @@ def adjacent_bulb_count(board: Board, state: np.ndarray, cell: Cell) -> int:
     return sum(1 for n in board.adjacent_whites[cell] if state[n] == BULB)
 
 
+def overloaded_segments(board: Board, state: np.ndarray) -> list[tuple[tuple, int]]:
+    """Rule 3 counted per line segment: [(segment, bulbs in it)] for every
+    row/column run of white cells that holds more than one bulb. Three bulbs
+    in one run are one entry with count 3 (bulb_conflicts would list the
+    three pairs instead)."""
+    out = []
+    for segment in board.segments:
+        count = sum(1 for cell in segment if state[cell] == BULB)
+        if count > 1:
+            out.append((segment, count))
+    return out
+
+
+def bulb_would_overfill(board: Board, state: np.ndarray, cell: Cell) -> bool:
+    """True if a bulb on white `cell` would give one of its numbered
+    neighbours more bulbs than its number (e.g. any cell next to a 0)."""
+    return any(adjacent_bulb_count(board, state, number)
+               >= board.numbered_cells[number]
+               for number in board.adjacent_numbers[cell])
+
+
 def number_violations(board: Board, state: np.ndarray) -> dict[Cell, int]:
     """Rule 4: {numbered cell: actual - required} for every wrong cell.
     Positive = too many bulbs, negative = too few."""
@@ -65,7 +86,7 @@ def number_violations(board: Board, state: np.ndarray) -> dict[Cell, int]:
 
 # ---------------------------------------------------------------- search checks
 # Partial-state checks for algorithms that build a solution step by step
-# (Backtracking now, MA local search later). They answer "is this branch
+# (Backtracking, MA repair). They answer "is this branch
 # already dead?", never "is this a solution?" (use validate() for that).
 
 def number_still_possible(board: Board, state: np.ndarray, cell: Cell,

@@ -2,8 +2,10 @@
 Akari Puzzle Solver - command-line entry point.
 
     python main.py list                                   # registered algorithms
-    python main.py run demo_greedy                        # run on puzzles/puzzle_01.txt
+    python main.py run memetic                            # run on puzzles/puzzle_01.txt
     python main.py run backtracking -p puzzles/puzzle_01.txt --png out.png
+    python main.py generate                               # random size puzzle
+    python main.py generate --rows 10 --cols 12 --seed 7 --out puzzles/puzzle_03
     python main.py dashboard [--port 8000]                # web dashboard
 """
 
@@ -45,6 +47,26 @@ def cmd_run(args) -> int:
     return 0 if result.solved else 1
 
 
+def cmd_generate(args) -> int:
+    from src.generator import generate_puzzle, write_files
+    try:
+        gen = generate_puzzle(args.rows, args.cols, args.seed, args.black_rate,
+                              args.number_rate,
+                              name=args.out.split("/")[-1] if args.out else None)
+    except ValueError as err:
+        print(f"Cannot generate: {err}", file=sys.stderr)
+        return 2
+    s = gen.summary()
+    print(f"{s['name']}: {s['rows']}x{s['cols']}, seed {s['seed']}, "
+          f"{s['white']} white, {s['numbered']} numbered, {s['bulbs']} bulbs "
+          "in the built solution")
+    print(gen.board.render())
+    if args.out:
+        for path in write_files(gen, args.out):
+            print(f"  wrote {path}")
+    return 0
+
+
 def cmd_dashboard(args) -> int:
     from dashboard.server import serve
     serve(args.host, args.port)
@@ -62,6 +84,18 @@ def main() -> int:
     run.add_argument("-p", "--puzzle", default=DEFAULT_PUZZLE)
     run.add_argument("--png", help="save the final state as an image")
     run.set_defaults(func=cmd_run)
+
+    gen = sub.add_parser("generate", help="generate a random solvable puzzle")
+    gen.add_argument("--rows", type=int, help="default: random 6-14")
+    gen.add_argument("--cols", type=int, help="default: random 6-14")
+    gen.add_argument("--seed", type=int, help="repeat a puzzle (default: random)")
+    gen.add_argument("--black-rate", type=float, default=0.20,
+                     help="share of black cells (default 0.20)")
+    gen.add_argument("--number-rate", type=float, default=0.60,
+                     help="share of black cells with a number (default 0.60)")
+    gen.add_argument("--out", help="save as OUT.txt + OUT.solution.txt, "
+                                   "e.g. puzzles/puzzle_03")
+    gen.set_defaults(func=cmd_generate)
 
     dash = sub.add_parser("dashboard", help="start the web dashboard")
     dash.add_argument("--host", default="127.0.0.1")

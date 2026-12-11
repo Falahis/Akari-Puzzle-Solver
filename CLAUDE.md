@@ -13,6 +13,7 @@ source .venv/bin/activate                       # Python 3.14, numpy/matplotlib/
 python -m unittest discover -s tests -t . -v    # tests (no pytest installed)
 python main.py list                             # registered algorithms
 python main.py run <key> [-p puzzle] [--png f]  # one run, no recording
+python main.py generate [--rows R --cols C --seed S --out puzzles/NAME]
 python main.py dashboard [--port 8000]          # web dashboard
 ```
 
@@ -30,7 +31,10 @@ python main.py dashboard [--port 8000]          # web dashboard
   `solve(board, recorder, **params) -> AlgorithmOutput` listed in
   `ALGORITHM_MODULES` (src/registry.py). They call `recorder.snapshot(...)`
   for the dashboard replay, never time themselves, and never decide
-  validity themselves (src/runner.py does both).
+  validity themselves (src/runner.py does both). snapshot() is also the
+  pause/stop checkpoint (`RunControl` in src/recorder.py), so call it
+  regularly in long loops. No default iteration limits: Backtracking and
+  the MA run until done unless `max_nodes` / `max_generations` is passed.
 - Session run history lives only in memory (`SESSION_HISTORY` in
   dashboard/server.py), by design.
 - `puzzles/puzzle_01.txt` and its `.solution.txt` were transcribed from
@@ -42,7 +46,18 @@ Foundation done: encoding, board, validator, registry, recorder, runner,
 dashboard (single + side-by-side compare mode), matplotlib visualization, tests.
 Phase 3 started: category "Backtracking" has variant 1 `backtracking`
 (row-major, prunes with `validator.broken_number_near`); further variants go
-in the same category and module. `genetic` and `memetic` are registered
-stubs (`NotImplementedError`). pseudocode/ holds one file per algorithm. `demo_greedy` is a
-pipeline demo, not a real solver. experiments/ is still empty (Phase 7).
+in the same category and module. Phases 4-5: GA and MA are implemented, but
+only `backtracking` and `memetic` are registered (team decision: the UI shows
+just those two, Compare mode by default). The GA in src/genetic_algorithm.py
+is unregistered on purpose; the MA reuses its loop via
+`genetic_algorithm.evolve(improve=...)` and adds deduction + repair. The GA
+fitness weights (5 missing / 3 extra / 1 per extra bulb in a segment / 1
+unlit) are the team's choice; do not change them silently. pseudocode/ holds
+one file per algorithm. `puzzles/puzzle_02` (14x14) was generated from a
+random valid bulb layout: solvable, may have several solutions, so tests
+check it with the validator, not by equality. src/generator.py makes random solvable puzzles (random valid bulb layout
+first, numbers read off it; uniqueness not checked), used by `main.py
+generate`, tools/generate_puzzle.py and the dashboard Generate row
+(in-memory `GENERATED_PUZZLES`). experiments/ is still empty
+(Phase 7).
 Follow README section 8 phase order.

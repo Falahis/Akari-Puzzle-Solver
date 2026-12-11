@@ -230,11 +230,15 @@ Akari_Puzzle_Solver/
 │   └── ARCHITECTURE.md          # encoding, file format, interfaces (read this)
 │
 ├── pseudocode/                  # one file per algorithm (and its variants)
-│   └── backtracking.md
+│   ├── backtracking.md
+│   ├── genetic.md
+│   └── memetic.md
 │
 ├── puzzles/
 │   ├── puzzle_01.txt
-│   └── puzzle_01.solution.txt   # reference solution (tests only)
+│   ├── puzzle_01.solution.txt   # reference solution (tests only)
+│   ├── puzzle_02.txt            # 14x14, generated (may have several solutions)
+│   └── puzzle_02.solution.txt   # the layout it was built from (tests only)
 │
 ├── src/
 │   ├── __init__.py
@@ -247,8 +251,8 @@ Akari_Puzzle_Solver/
 │   ├── backtracking.py
 │   ├── genetic_algorithm.py
 │   ├── memetic_algorithm.py
-│   ├── demo_greedy.py           # pipeline demo, not a real solver
-│   └── visualization.py
+│   ├── visualization.py
+│   └── generator.py             # random solvable puzzles (solution first)
 │
 ├── dashboard/
 │   ├── server.py                # stdlib web server + JSON API
@@ -256,7 +260,10 @@ Akari_Puzzle_Solver/
 │
 ├── tests/
 │   ├── test_foundation.py
-│   └── test_backtracking.py
+│   ├── test_backtracking.py
+│   ├── test_genetic.py
+│   ├── test_memetic.py
+│   └── test_generator.py
 │
 ├── experiments/
 │   ├── comparison.py
@@ -276,7 +283,7 @@ pip install -r requirements.txt
 
 python -m unittest discover -s tests -t . -v   # run the tests
 python main.py list                            # show registered algorithms
-python main.py run demo_greedy --png out.png   # run one algorithm from the CLI
+python main.py run memetic --png out.png       # run one algorithm from the CLI
 python main.py dashboard                       # open http://127.0.0.1:8000
 ```
 

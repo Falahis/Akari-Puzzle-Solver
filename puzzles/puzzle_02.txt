@@ -1,0 +1,18 @@
+# Akari puzzle puzzle_02 (14x14), generated (generator seed 2).
+# Built from a random valid bulb layout, so it is solvable; it may have
+# more than one solution.
+# Format: . white  X black  0-4 numbered black
+. . . 1 . . X X . . . X . .
+. . . . . 0 . . . . . . . .
+X 1 1 . . . . . . . . . . .
+. . . . . 0 1 0 . . . . . .
+. . . 0 X X . 1 X . 1 . . .
+. . . . . . . X . . 1 . . .
+X . 0 . X 1 . . . X . . . 0
+0 . . . 1 . . . 0 2 . X . 0
+. . . 2 . . 1 . . . . . . .
+. . . 0 . X 1 . X X 1 . . .
+. . . . . . 1 1 1 . . . . .
+. . . . . . . . . . . 0 0 1
+. . . . . . . . 2 . . . . .
+. . 0 . . . X 1 . . 0 . . .

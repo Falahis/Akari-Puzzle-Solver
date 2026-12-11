@@ -1,0 +1,16 @@
+# One solution of puzzle_02 (the layout it was built from). * = bulb.
+# Other solutions may exist. Used by tests only.
+* . . 1 * . X X * . . X . .
+. . * . . 0 . . . . * . . .
+X 1 1 . . . . . . . . . * .
+. * . . . 0 1 0 . . . . . *
+* . . 0 X X * 1 X * 1 . . .
+. . . . . * . X * . 1 * . .
+X . 0 . X 1 . . . X . . . 0
+0 . . * 1 . . . 0 2 * X . 0
+. . * 2 . * 1 . . * . . . .
+. . . 0 . X 1 * X X 1 . . *
+. . . . . * 1 1 1 . * . . .
+. . . . . . . . * . . 0 0 1
+. . . * . . . . 2 . . . . *
+* . 0 . * . X 1 * . 0 . * .

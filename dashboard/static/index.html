@@ -3,105 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Akari Solver Dashboard</title>
+  <title>Akari</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Akari Solver</h1>
-    <span class="sub">Algorithm dashboard</span>
+  <header class="bar">
+    <span class="brand">Akari</span>
+    <select id="puzzle" aria-label="Puzzle"></select>
+
+    <div class="gen" aria-label="Generate a puzzle">
+      <label>Rows <input id="gen-rows" type="number" min="3" max="30" placeholder="rnd"></label>
+      <label>Cols <input id="gen-cols" type="number" min="3" max="30" placeholder="rnd"></label>
+      <label>Black cells % <input id="gen-black" type="number" min="0" max="95" value="20"></label>
+      <label>Constrained cells % <input id="gen-numbers" type="number" min="0" max="100" value="60"></label>
+      <button id="generate">Generate</button>
+    </div>
+
+    <span id="status" class="status"></span>
+    <button id="pause" class="ctl" hidden>Pause</button>
+    <button id="stop" class="ctl stop" hidden>Stop</button>
+    <button id="run" class="primary">Run</button>
   </header>
 
-  <!-- Shared controls: one puzzle, one Run button, one playback for every pane -->
-  <section class="panel toolbar">
-    <div class="field">
-      <label for="puzzle">Puzzle</label>
-      <select id="puzzle"></select>
-    </div>
+  <!-- Panes A and B are built by app.js from the template below -->
+  <main id="panes" class="panes"></main>
 
-    <div class="field">
-      <span class="label">Mode</span>
-      <div class="segmented" role="group" aria-label="Mode">
-        <button id="mode-single" class="on" aria-pressed="true">Single</button>
-        <button id="mode-compare" aria-pressed="false">Compare</button>
-      </div>
-    </div>
-
-    <button id="run" class="primary">Run</button>
-    <p id="status" class="status"></p>
+  <section class="player">
+    <button id="play" class="play" aria-label="Play / pause">▶</button>
+    <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Time">
+    <span id="clock" class="mono">—</span>
+    <input id="speed" class="speed" type="range" min="1" max="60" value="8" aria-label="Replay length">
+    <span id="speed-label" class="mono">8 s</span>
   </section>
 
-  <!-- Panes are built by app.js from the template below (A, and B in compare mode) -->
-  <section id="panes" class="panes single"></section>
-
-  <section class="panel playback-panel">
-    <div class="playback">
-      <button id="first" title="First frame">«</button>
-      <button id="prev" title="Previous frame">‹</button>
-      <button id="play" title="Play / pause">▶</button>
-      <button id="next" title="Next frame">›</button>
-      <button id="last" title="Last frame">»</button>
-      <input id="scrub" type="range" min="0" max="0" value="0" aria-label="Replay position">
-      <span id="tick-label" class="mono">0 / 0</span>
-    </div>
-    <div class="playback">
-      <label for="speed">Speed</label>
-      <input id="speed" type="range" min="1" max="60" value="10">
-      <span id="speed-label" class="mono">10 fps</span>
-      <label for="sync" class="compare-only">Sync</label>
-      <select id="sync" class="compare-only" title="How the two replays line up">
-        <option value="step">Same step (shows who needs fewer steps)</option>
-        <option value="progress">Finish together (compare the paths)</option>
-      </select>
-    </div>
-  </section>
-
-  <section class="bottom">
-    <div class="panel compare-only">
-      <h3>Comparison</h3>
-      <div id="comparison"><p class="muted">Run both algorithms to compare them.</p></div>
-    </div>
-
-    <div class="panel">
-      <h3>Session history <button id="clear" class="link">clear</button></h3>
-      <p class="muted small">Kept in memory until the server stops.</p>
+  <section class="below">
+    <div class="card"><table id="comparison" class="cmp"></table></div>
+    <div class="card">
+      <div class="card-head">History <button id="clear" class="link">clear</button></div>
       <table id="history">
-        <thead><tr><th>#</th><th>Algorithm</th><th>Puzzle</th><th>Solved</th><th>Time</th><th>Iter.</th></tr></thead>
+        <thead><tr><th>#</th><th>Algorithm</th><th>Puzzle</th><th></th><th>Time</th><th>Iter.</th></tr></thead>
         <tbody></tbody>
       </table>
-    </div>
-
-    <div class="panel">
-      <h3>Legend</h3>
-      <ul class="legend">
-        <li><span class="cell s-empty"></span> empty white (-2)</li>
-        <li><span class="cell s-lit"></span> illuminated (-3)</li>
-        <li><span class="cell s-bulb"><i></i></span> bulb (-4)</li>
-        <li><span class="cell s-black"></span> black (-1)</li>
-        <li><span class="cell s-black">2</span> numbered black (0–4)</li>
-        <li><span class="cell s-empty bad"></span> violation (final frame)</li>
-      </ul>
     </div>
   </section>
 
   <template id="pane-template">
-    <article class="panel pane">
+    <article class="pane">
       <div class="pane-head">
-        <span class="badge"></span>
+        <span class="dot"></span>
         <select class="algorithm" aria-label="Algorithm"></select>
+        <span class="time">—</span>
       </div>
-      <p class="desc"></p>
-      <div class="timer">
-        <span class="label">Timer</span>
-        <span class="time">0.000 s</span>
-      </div>
+      <input class="params" type="text" spellcheck="false" aria-label="Parameters">
       <div class="board-wrap"><div class="board"></div></div>
-      <div class="frame-info">
-        <span class="frame-label mono">frame 0 / 0</span>
-        <span class="pane-status"></span>
-      </div>
-      <p class="note"></p>
-      <dl class="result"></dl>
+      <div class="lane"><div class="lane-track"><div class="lane-fill"></div></div></div>
+      <div class="pane-foot"><span class="pane-status"></span><span class="note"></span></div>
+      <details class="stats"><summary>stats</summary><dl class="result"></dl></details>
     </article>
   </template>
 

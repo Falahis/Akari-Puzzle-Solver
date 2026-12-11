@@ -46,12 +46,13 @@ class _NodeLimitReached(Exception):
                 "bulb, then without, and cuts a branch as soon as a numbered "
                 "cell gets too many bulbs or can no longer get enough.",
 )
-def solve(board, recorder, max_nodes: int = 5_000_000, **params) -> AlgorithmOutput:
+def solve(board, recorder, max_nodes: int | None = None, **params) -> AlgorithmOutput:
     """Depth-first search over the white cells in row-major order.
 
-    max_nodes: safety limit on visited nodes so a hard puzzle cannot keep
-               the dashboard busy forever. Hitting it stops the search and
-               returns the state it was in at that moment.
+    max_nodes: optional limit on visited nodes (default: none, the search
+               runs until it finishes; the dashboard can pause or stop it).
+               Hitting it stops the search and returns the state it was in
+               at that moment.
     """
     state = board.blank_state()
     cells = board.white_cells          # row-major scan order
@@ -62,7 +63,7 @@ def solve(board, recorder, max_nodes: int = 5_000_000, **params) -> AlgorithmOut
         """Decide cells[k:]. True when a solution is found (state then holds
         it); False when every choice failed (state is restored as it was)."""
         stats["nodes"] += 1
-        if stats["nodes"] > max_nodes:
+        if max_nodes is not None and stats["nodes"] > max_nodes:
             raise _NodeLimitReached
         stats["max_depth"] = max(stats["max_depth"], depth)
 

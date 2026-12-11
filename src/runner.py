@@ -12,8 +12,8 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from src.board import Board
-from src.recorder import Frame, NullRecorder, Recorder
-from src.registry import get_algorithm
+from src.recorder import Frame, NullRecorder, Recorder, RunControl, RunStopped
+from src.registry import AlgorithmOutput, get_algorithm
 from src.validator import ValidationReport, validate
 
 
@@ -58,25 +58,49 @@ class RunResult:
                 "frames": [f.to_dict() for f in self.frames]}
 
 
+def _stopped_output(recorder) -> AlgorithmOutput:
+    """What a run stopped by RunControl.stop() returns: the state of its
+    last snapshot (the algorithm was waiting inside that snapshot call)."""
+    stats = dict(recorder.last_stats)
+    iterations = stats.get("nodes", stats.get("generation", 0))
+    stats["result"] = "stopped by user"
+    return AlgorithmOutput(state=recorder.last_state.copy(),
+                           iterations=int(iterations), stats=stats)
+
+
 def run_algorithm(key: str, board: Board, record: bool = True,
-                  max_frames: int = 2000, **params) -> RunResult:
+                  max_frames: int = 2000, control: RunControl | None = None,
+                  **params) -> RunResult:
     """Run algorithm `key` on `board`.
 
     record=False uses a NullRecorder (no frames) for clean benchmark timing.
     The timer covers only the algorithm function itself; when recording is
     on it includes the (small) cost of copying snapshots.
+    control: optional RunControl to pause / resume / stop the run from
+    another thread. Paused time is not counted; a stopped run returns the
+    state of its last snapshot (stats["result"] = "stopped by user").
     """
     algo = get_algorithm(key)
-    recorder = Recorder(max_frames) if record else NullRecorder()
+    recorder = (Recorder(max_frames, control=control) if record
+                else NullRecorder(control=control))
     recorder.snapshot(board.blank_state(), "Initial puzzle")
 
+    recorder.start()                    # frame timestamps share the timer's origin
+    paused_before = recorder.paused_seconds
     start = time.perf_counter()
-    output = algo.func(board, recorder, **params)
-    elapsed = time.perf_counter() - start
+    try:
+        output = algo.func(board, recorder, **params)
+    except RunStopped:
+        output = _stopped_output(recorder)
+    elapsed = (time.perf_counter() - start
+               - (recorder.paused_seconds - paused_before))
 
     report = validate(board, output.state)
+    stopped = output.stats.get("result") == "stopped by user"
     recorder.final(output.state,
-                   "Solved" if report.is_valid else "Finished (not a valid solution)")
+                   "Solved" if report.is_valid else
+                   "Stopped" if stopped else "Finished (not a valid solution)",
+                   at=elapsed)
     return RunResult(
         algorithm=algo.key, algorithm_name=algo.name, category=algo.category,
         puzzle=board.name, solved=report.is_valid, elapsed_seconds=elapsed,

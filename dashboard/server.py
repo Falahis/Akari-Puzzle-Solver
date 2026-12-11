@@ -8,13 +8,20 @@ algorithm, runs it here through src.runner.run_algorithm, then replays the
 recorded frames step by step.
 
 Session timings live in SESSION_HISTORY, a plain in-memory list: they last
-until the server process stops and are never written to disk.
+until the server process stops and are never written to disk. Puzzles made
+with the Generate controls live the same way in GENERATED_PUZZLES (named
+gen_<rows>x<cols>_<n>).
 
 API:
     GET  /api/algorithms      registered algorithms (key, name, category, ...)
     GET  /api/puzzles         puzzle names found in puzzles/
     GET  /api/puzzle?name=X   the encoded grid of one puzzle
     POST /api/run             {"algorithm": key, "puzzle": name, "params": {}}
+    POST /api/generate        {"rows", "cols", "seed", "black_rate",
+                               "number_rate"} (all optional; missing size =
+                               random) -> the new puzzle + its summary
+    POST /api/control         {"action": "pause" | "resume" | "stop"} for the
+                              run in progress (409 when nothing is running)
     GET  /api/history         this session's run summaries
     POST /api/history/clear   empty the session history
 """
@@ -22,6 +29,7 @@ API:
 from __future__ import annotations
 
 import errno
+import itertools
 import json
 import threading
 import traceback
@@ -32,7 +40,9 @@ from urllib.parse import parse_qs, urlparse
 
 from src.board import Board
 from src.encoding import CODE_NAMES
+from src.generator import generate_puzzle
 from src.registry import list_algorithms
+from src.recorder import RunControl
 from src.runner import run_algorithm
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -43,17 +53,50 @@ PUZZLE_DIR = ROOT / "puzzles"
 SESSION_HISTORY: list[dict] = []
 # One run at a time so parallel runs never distort each other's timings.
 _RUN_LOCK = threading.Lock()
+# Control of the run in progress (None when idle), for /api/control.
+ACTIVE_CONTROL: RunControl | None = None
+# Puzzles generated in this session, {name: Board}, in creation order.
+GENERATED_PUZZLES: dict[str, Board] = {}
+_GENERATED_COUNT = itertools.count(1)
 
 
 def puzzle_names() -> list[str]:
-    return sorted(p.stem for p in PUZZLE_DIR.glob("*.txt")
-                  if not p.name.endswith(".solution.txt"))
+    """Puzzle files first (sorted), then this session's generated ones."""
+    files = sorted(p.stem for p in PUZZLE_DIR.glob("*.txt")
+                   if not p.name.endswith(".solution.txt"))
+    return files + [n for n in GENERATED_PUZZLES if n not in files]
 
 
 def load_puzzle(name: str) -> Board:
+    if name in GENERATED_PUZZLES:
+        return GENERATED_PUZZLES[name]
     if name not in puzzle_names():
         raise KeyError(f"Unknown puzzle {name!r}")
     return Board.from_file(PUZZLE_DIR / f"{name}.txt")
+
+
+def _optional(body: dict, key: str, kind, default=None):
+    """body[key] converted with `kind`; missing / blank -> default."""
+    value = body.get(key)
+    if value is None or value == "":
+        return default
+    try:
+        return kind(value)
+    except (TypeError, ValueError):
+        raise ValueError(f"{key} must be a number, not {value!r}") from None
+
+
+def generate_session_puzzle(body: dict) -> dict:
+    """Generate a puzzle from request fields, keep it for this session and
+    return its summary + grid."""
+    gen = generate_puzzle(
+        rows=_optional(body, "rows", int), cols=_optional(body, "cols", int),
+        seed=_optional(body, "seed", int),
+        black_rate=_optional(body, "black_rate", float, 0.20),
+        number_rate=_optional(body, "number_rate", float, 0.60))
+    gen.board.name = f"gen_{gen.board.rows}x{gen.board.cols}_{next(_GENERATED_COUNT)}"
+    GENERATED_PUZZLES[gen.board.name] = gen.board
+    return {**gen.summary(), **gen.board.to_dict()}
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -97,10 +140,34 @@ class Handler(SimpleHTTPRequestHandler):
             super().do_GET()  # static files
 
     def do_POST(self):
+        global ACTIVE_CONTROL
         url = urlparse(self.path)
         if url.path == "/api/history/clear":
             SESSION_HISTORY.clear()
             self._json({"history": SESSION_HISTORY})
+            return
+        if url.path == "/api/control":
+            length = int(self.headers.get("Content-Length", 0))
+            try:
+                action = json.loads(self.rfile.read(length) or b"{}").get("action")
+            except (ValueError, AttributeError):
+                action = None
+            control = ACTIVE_CONTROL
+            if action not in ("pause", "resume", "stop"):
+                self._error(f"Unknown action {action!r}")
+            elif control is None:
+                self._error("Nothing is running", HTTPStatus.CONFLICT)
+            else:
+                getattr(control, action)()
+                self._json({"paused": control.paused, "stopped": control.stopped})
+            return
+        if url.path == "/api/generate":
+            try:
+                length = int(self.headers.get("Content-Length", 0))
+                self._json(generate_session_puzzle(
+                    json.loads(self.rfile.read(length) or b"{}")))
+            except (ValueError, TypeError, AttributeError) as err:
+                self._error(str(err))
             return
         if url.path != "/api/run":
             self._error("Not found", HTTPStatus.NOT_FOUND)
@@ -110,8 +177,13 @@ class Handler(SimpleHTTPRequestHandler):
             body = json.loads(self.rfile.read(length) or b"{}")
             board = load_puzzle(body.get("puzzle", ""))
             with _RUN_LOCK:
-                result = run_algorithm(body.get("algorithm", ""), board,
-                                       **(body.get("params") or {}))
+                ACTIVE_CONTROL = RunControl()
+                try:
+                    result = run_algorithm(body.get("algorithm", ""), board,
+                                           control=ACTIVE_CONTROL,
+                                           **(body.get("params") or {}))
+                finally:
+                    ACTIVE_CONTROL = None
         except NotImplementedError as err:
             self._error(str(err), HTTPStatus.NOT_IMPLEMENTED)
             return
