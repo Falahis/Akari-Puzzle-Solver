@@ -221,13 +221,15 @@ The current project structure is:
 ```text
 Akari_Puzzle_Solver/
 │
-├── main.py                      # CLI: list / run / dashboard
+├── main.py                      # CLI: list / run / generate / dashboard
+├── bootstrap.py                 # first run: creates .venv + installs requirements
 ├── README.md
 ├── CLAUDE.md                    # short guide for AI assistants
 ├── requirements.txt
 │
 ├── docs/
-│   └── ARCHITECTURE.md          # encoding, file format, interfaces (read this)
+│   ├── ARCHITECTURE.md          # encoding, file format, interfaces (read this)
+│   └── report/                  # project report (.docx), its builder and figures
 │
 ├── pseudocode/                  # one file per algorithm (and its variants)
 │   ├── backtracking.md
@@ -269,10 +271,12 @@ Akari_Puzzle_Solver/
 │   ├── comparison.py
 │   └── results.py
 │
-└── results/
-    ├── backtracking_results.csv
-    ├── ga_results.csv
-    └── ma_results.csv
+└── results/                     # written by experiments/ (see Phase 7)
+    ├── runs.csv                 # one row per run
+    ├── summary.csv              # per puzzle x algorithm
+    ├── convergence.csv          # best fitness per generation (GA/MA)
+    ├── param_study.csv, param_summary.csv
+    └── plots/
 ```
 
 ### How to Run
@@ -299,6 +303,7 @@ pip install -r requirements.txt
 python -m unittest discover -s tests -t . -v   # run the tests
 python main.py list                            # show registered algorithms
 python main.py run memetic --png out.png       # run one algorithm from the CLI
+python main.py run genetic                     # plain GA (slower; may stop unsolved)
 python main.py dashboard                       # open http://127.0.0.1:8000
 ```
 
@@ -358,9 +363,11 @@ Responsible for recursive search, bulb placement, constraint checking, and backt
 
 **genetic_algorithm.py**
 
-Contains the Genetic Algorithm implementation.
+Contains the Genetic Algorithm implementation, registered as `genetic` (category "Evolutionary") so it can be run from the CLI and dashboard and compared with Backtracking and the MA.
 
-Responsible for chromosome encoding, population generation, fitness evaluation, selection, crossover, mutation, and generation management.
+Responsible for chromosome encoding, population generation, fitness evaluation, selection, crossover, mutation, and generation management. Its `evolve` loop is also the base of the Memetic Algorithm.
+
+Plain-GA defaults (`GA_*` constants): population 150, add / remove mutation 0.5% / 2% per gene, 1500 generations. They were tuned up from 50 / 1% / 5% / 500 (solved 4/15 vs 2/15 runs on three 10x10 puzzles; see `pseudocode/genetic.md`). The MA keeps `evolve`'s own defaults. Override any of them as params, e.g. `population_size=200 crossover=uniform`.
 
 **memetic_algorithm.py**
 

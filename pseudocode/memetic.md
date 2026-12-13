@@ -96,3 +96,5 @@ while loop would remove it again, forever. A test-run hung exactly like this.
 
 Solved 20/20, median 3.5 generations (max 21), median 0.12 s (max 0.48 s).
 The plain GA solved 0/6 in 500 generations (population 100).
+(That was with the old GA settings; the current plain-GA defaults and their
+tuning are in `pseudocode/genetic.md`.)

@@ -65,7 +65,8 @@ first, numbers read off it; uniqueness not checked), used by `main.py
 generate`, tools/generate_puzzle.py and the dashboard Generate row
 (in-memory `GENERATED_PUZZLES`). Phase 7: `python -m experiments.comparison` (8 puzzles:
 puzzle_01/02 + generated 10x10/14x14, 10 seeds for GA/MA; was ~8 min, much longer since the GA
-defaults became population 150 / 1500 generations) writes
+defaults became population 150 / 1500 generations; the committed results/ and
+report section 5 still come from the old 50/1%/5%/500 GA, as the report says) writes
 results/*.csv; `python -m experiments.results` makes results/summary.csv and
 results/plots/. Report: docs/report/build_report.js (needs npm `docx`)
 builds docs/report/Akari_Project_Report.docx from those plus the Graphviz
