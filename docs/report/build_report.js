@@ -181,28 +181,74 @@ add(
   pageBreak(),
 );
 
-// 2. Literature review (layout only) -----------------------------------------
+// 2. Literature review -------------------------------------------------------
+const paper = (ref, topic, method, results, relevance) => table(["Item", "Content"], [
+  ["Reference", ref], ["Topic", topic], ["Method", method],
+  ["Main results", results], ["Relevance to our project", relevance],
+], [1.8, 7.2]);
 add(
   H1("2. Literature Review"),
-  guide("To be written by the team. The course asks for 4–6 research papers (by team size) and at least 5 scientific references in total. For each paper explain its topic, its method and how it relates to this project; a list of links is not enough."),
   H2("2.1 Overview"),
-  guide("3–5 sentences: which research areas the papers cover (Akari / logic-puzzle complexity, CSP and backtracking, genetic algorithms, memetic algorithms / local search, GA on puzzles) and why they matter to this project."),
-  ...[1, 2, 3, 4, 5, 6].flatMap((i) => [
-    H2(`2.${i + 1} Paper ${i}: [Title] ${i > 4 ? "(optional — teams of 5–6)" : ""}`),
-    ...table(["Item", "Content"], [
-      ["Reference", "[Authors, “Title”, venue/journal, year — numbered as in Section 8]"],
-      ["Topic", "[Problem the paper studies]"],
-      ["Method", "[Algorithm / approach and how it was evaluated]"],
-      ["Main results", "[Key findings, with numbers if given]"],
-      ["Relevance to our project", "[What we used, confirmed or did differently — e.g. fitness design, repair operator, pruning rule]"],
-    ], [1.8, 7.2]),
-  ]),
+  P("The six reviewed works cover the three areas this project builds on. Three of them study **Akari itself**: how hard it is in theory [1], [9] and how well exact solvers do in practice [7]. One applies **heuristic search and machine learning** to Akari [8]. The last two are recent surveys of the two evolutionary methods we implemented: **genetic algorithms** [10] and **memetic algorithms** [11]. Together they explain why an exact search cannot be fast on every instance. They also give the design patterns we followed for the GA and the MA: penalty fitness, problem-specific local search and deterministic preprocessing."),
+
+  H2("2.2 Paper 1: Light Up is NP-complete"),
+  ...paper(
+    "[1] B. McPhail, “Light Up is NP-complete,” unpublished manuscript, Feb. 2005.",
+    "The decision problem “does this Light Up puzzle have a solution?”.",
+    "Light Up is in NP because a bulb placement is easy to check. NP-hardness is shown with a polynomial-time reduction from Circuit-SAT. Light Up gadgets built from numbered black cells simulate a wire (two possible bulb positions = true/false), a corner, a branch/NOT gate and an OR/XNOR gate. A wire crossing is built from XOR gates, and the output wire is capped with a 0 so that it must be true.",
+    "Light Up is NP-complete: a Boolean circuit is satisfiable if and only if the constructed puzzle has a solution. Worked example: the formula ¬x ∨ ((x ∧ y) ∨ z) embedded as a puzzle.",
+    "This result is why we use heuristic methods at all. No known algorithm solves every instance in polynomial time (assuming P ≠ NP), so Backtracking must be exponential in the worst case. That is what our experiments show as puzzle size grows (Section 5). It also justifies the validator design: checking a solution is cheap, and finding one is hard."),
+
+  H2("2.3 Paper 2: Analysis of Akari"),
+  ...paper(
+    "[7] B. Pulles, “Analysis of Akari,” B.Sc. thesis, Computing Science, Radboud University, Nijmegen, Jan. 2021. Supervisor: H. Zantema.",
+    "How far the Akari rules can be loosened while the puzzle stays NP-complete, and how fast Akari can be solved and generated in practice.",
+    "Theory: six variants, each allowing only one kind of clue (none, or only 0, 1, 2, 3 or 4), studied by Circuit-SAT reductions with gadgets that were checked mechanically. Practice: three solvers. (a) A **trivial solver** that only makes sure deductions: neighbours of a 0 cannot hold a bulb, and a number n with exactly n free neighbours fills all of them. (b) A **SAT encoding** solved with Z3. Its constraints say every number has exactly n adjacent bulbs, every cell is seen by at least one bulb, and every row/column segment between walls holds at most one bulb. (c) A **depth-first backtracking** solver that uses (a) as preprocessing and tries cells next to numbers first. The thesis also gives a generator for puzzles with exactly one solution.",
+    "Variants with only 1s, only 2s or only 3s are NP-complete. Variants with no numbers or only 4s are in P (place bulbs greedily on dark cells). The variant with only 0s was left open. Z3 solves a 14×14 puzzle in about 0.1 s and a 40×40 in under 1 s. The unoptimised backtracking solver needs seconds to minutes for a 14×14, and the two solvers perform about the same on 7×7. Generating a unique 40×40 puzzle took about 5 minutes.",
+    "This is the closest work to ours. Its trivial solver uses the same rules as our MA **deduction** step. Its segment-based constraints match our validator and our GA conflict penalty. Its finding that backtracking gets slow at 14×14 agrees with our results. It also suggests the improvements listed in Section 7.4: order cells next to numbers first and use deduction as preprocessing for Backtracking. Unlike Pulles, our generator does not check uniqueness. Our generator also places a random valid bulb layout first and then reads the numbers off it, which is the same idea as his “solve and place numbers on all walls” step."),
+
+  H2("2.4 Paper 3: Shedding some light on Light Up with Artificial Intelligence"),
+  ...paper(
+    "[8] L. Sun, J. Browning and R. Perera, “Shedding some light on Light Up with Artificial Intelligence,” arXiv preprint arXiv:2107.10429, Jul. 2021.",
+    "Solving Light Up with modern AI methods. The authors note that evolutionary algorithms are the most common approach in earlier work.",
+    "Two kinds of method are compared. Local search: hill climbing (HC) and simulated annealing (SA) with the actions add bulb and remove bulb, optionally also move bulb. Their fitness is the percentage of lit cells, with penalties for bulbs that see each other and for wrong numbers. Learning: a feed-forward network and a CNN trained on 7×7 boards produced by HC/SA (5,000–10,000 boards). Baselines are vanilla HC and an evolutionary algorithm with optimised initialisation. The evaluation used 30 boards, 30 runs of 100,000 evaluations each, and t-/F-tests.",
+    "SA reached 100% accuracy on 30 unique boards and beat HC, the evolutionary baseline and both networks. Adding the move action improved HC and SA (p = 4.11×10⁻⁸). The networks reached low accuracy, over-fitted, and failed to learn that bulbs are the source of light. Generating training data took days. One 10×10 example has a search space of about 2⁷⁵ ≈ 3.8×10²².",
+    "This paper supports our main finding: on Akari, local search that edits single bulbs does better than plain evolution. The MA's repair (add, remove and keep-one moves) plays the role SA plays there. Our GA fitness follows the same idea of penalising violations, with explicit weights (5 missing, 3 extra, 1 per extra bulb in a segment, 1 per unlit cell). Their weak neural-network results are one reason we did not consider learning-based solvers."),
+
+  H2("2.5 Paper 4: Light Up Variants are NP-Complete"),
+  ...paper(
+    "[9] A. Uejima, S. Masuda and T. Yamamoto, “Light Up Variants are NP-Complete,” IEICE Transactions on Information and Systems, vol. E109.D, no. 3, pp. 365–373, 2026, doi: 10.1587/transinf.2025FCP0003.",
+    "A new Light Up variant inspired by the n-Queens problem. Light travels in eight directions, including diagonals, and clue numbers are limited to 0, 1 and 2.",
+    "Complexity analysis by reduction from Circuit-SAT, for the restricted versions of the variant (only 0s, only 1s, only 2s).",
+    "All restricted versions are NP-complete except the one where the clues are exactly 2 (per the abstract).",
+    "This paper shows that Akari's hardness is robust: even with more light directions and fewer kinds of clue, the problem stays NP-complete. A different illumination rule would only change our validator and the cells a bulb lights; the search algorithms would stay the same. That is the reason rules live in one module (`src/validator.py`)."),
+
+  H2("2.6 Paper 5: A review on genetic algorithm: past, present, and future"),
+  ...paper(
+    "[10] S. Katoch, S. S. Chauhan and V. Kumar, “A review on genetic algorithm: past, present, and future,” Multimedia Tools and Applications, vol. 80, pp. 8091–8126, 2021, doi: 10.1007/s11042-020-10139-6.",
+    "Recent advances in genetic algorithms: the main GA components (chromosome encoding, fitness, selection, crossover, mutation), well-known GA variants, and applications.",
+    "A literature review that follows the PRISMA guidelines (30 papers selected after four screening rounds). It describes each operator and variant with its advantages and disadvantages.",
+    "The review summarises the strengths and weaknesses of the standard operators and GA variants, including hybrid GAs. It names future directions for genetic operators, fitness functions and hybrid algorithms, and GA weaknesses such as premature convergence and sensitivity to parameters.",
+    "This review is our reference for the GA design choices in Section 3: binary chromosome over white cells, penalty fitness, tournament selection, block crossover, add/remove mutation and elitism. The weaknesses it lists match what we measured. Our GA stalls a few violations from a solution, and it needed larger parameters (population 150, 1,500 generations). The review's point that hybrid GAs are a key research direction is what our MA puts into practice."),
+
+  H2("2.7 Paper 6: Harnessing memetic algorithms: a practical guide"),
+  ...paper(
+    "[11] C. Cotta, “Harnessing memetic algorithms: a practical guide,” TOP, vol. 33, no. 2, pp. 327–356, 2025, doi: 10.1007/s11750-024-00694-8.",
+    "A tutorial on memetic algorithms (MAs): population-based search combined with problem-specific knowledge and local improvement, and how to apply them to an optimisation problem.",
+    "The paper explains step by step how to design each part of an MA for a given problem. It then works through a full case study on a constrained combinatorial problem, aircraft landing scheduling, and ends with advanced topics and research directions.",
+    "The guide gives a practical design procedure rather than a single new algorithm. Its main message is that MAs succeed by **exploiting problem knowledge** in their components, for example the representation, the operators and the local search, and that handling constraints is a central design decision.",
+    "Our MA follows this recipe. It reuses the GA loop (`evolve(improve=...)`) and adds two problem-specific parts: **deduction**, which fixes cells that must or must not hold a bulb, and **deterministic repair**, a local search that never makes an individual worse. Like the aircraft-landing case, Akari is a constrained combinatorial problem, so we handle constraints by repair, not by penalties alone. Our result that the MA solved 100% of runs while the same GA loop without these parts solved 12.5% is the effect the guide describes."),
+
   H2("2.8 Summary and comparison"),
-  ...table(["Paper", "Problem", "Algorithm(s)", "Key result", "Used in our project as"],
-    [1, 2, 3, 4, 5, 6].map((i) => [`[${i}]`, "", "", "", ""]), [0.8, 1.8, 1.8, 2.2, 2.4],
-    "Comparison of the reviewed papers"),
-  guide("Close with 2–3 sentences: the gap this project addresses (e.g. few works compare exact search, GA and MA on the same Akari instances)."),
-  P("**Starting points (verify before citing):** McPhail, “Light Up is NP-complete” (2005); Moscato, “On Evolution, Search, Optimization, Genetic Algorithms and Martial Arts: Towards Memetic Algorithms”, Caltech C3P Report 826 (1989); Holland, Adaptation in Natural and Artificial Systems (1975); Russell & Norvig, Artificial Intelligence: A Modern Approach, CSP chapter. Search Google Scholar / IEEE Xplore for “Akari genetic algorithm”, “Light Up puzzle solver”, “memetic algorithm constraint satisfaction”, “genetic algorithm Sudoku”."),
+  ...table(["Paper", "Problem", "Algorithm(s)", "Key result", "Used in our project as"], [
+    ["[1] McPhail 2005", "Akari decision problem", "Circuit-SAT reduction", "Akari is NP-complete", "Motivation; expected exponential Backtracking"],
+    ["[7] Pulles 2021", "Akari variants; solving; generation", "Reductions; deduction; SAT (Z3); backtracking", "1/2/3-only variants NP-complete; SAT ≫ backtracking at 14×14", "MA deduction rules; segment constraint; future Backtracking ordering"],
+    ["[8] Sun et al. 2021", "Solving Akari with AI", "HC, SA, EA, FNN, CNN", "SA 100% on 30 boards; networks weak", "Local search beats plain evolution; penalty fitness"],
+    ["[9] Uejima et al. 2026", "8-direction Akari variant", "Circuit-SAT reduction", "Variants NP-complete (except clue exactly 2)", "Hardness is robust; rules isolated in validator"],
+    ["[10] Katoch et al. 2021", "GA theory and practice", "Systematic review", "Operators, variants, open issues", "GA operator choices; explains GA stagnation"],
+    ["[11] Cotta 2025", "Applying MAs", "Tutorial + case study", "Design recipe for MAs", "MA = GA + deduction + repair"],
+  ], [1.2, 1.6, 1.8, 2.2, 2.4], "Comparison of the reviewed papers"),
+  P("**Gap addressed.** The Akari literature is either theoretical [1], [7], [9] or compares one family of methods: exact solvers in [7], local search and neural networks in [8]. None of these works runs exact backtracking, a plain GA and a memetic algorithm on the **same instances** with **one shared validator** and equal measurement. This project does that comparison. It also tests the claims of [10] and [11] on Akari: a plain GA stagnates, and adding problem knowledge to it (an MA) fixes that."),
   pageBreak(),
 );
 
@@ -416,15 +462,19 @@ add(
   pageBreak(),
 
   H1("8. References"),
-  guide("Use one citation style throughout (e.g. IEEE). Add the reviewed papers of Section 2 and check every entry."),
+  guide("Use one citation style throughout (e.g. IEEE). Check every entry; [7]–[11] are the papers reviewed in Section 2 ([1] is also reviewed there)."),
   newList(),
-  N("B. McPhail, “Light Up is NP-complete,” 2005."),
+  N("B. McPhail, “Light Up is NP-complete,” unpublished manuscript, Feb. 2005."),
   N("P. Moscato, “On Evolution, Search, Optimization, Genetic Algorithms and Martial Arts: Towards Memetic Algorithms,” Caltech Concurrent Computation Program, C3P Report 826, 1989."),
   N("J. H. Holland, Adaptation in Natural and Artificial Systems. University of Michigan Press, 1975."),
   N("D. E. Goldberg, Genetic Algorithms in Search, Optimization, and Machine Learning. Addison-Wesley, 1989."),
   N("S. Russell and P. Norvig, Artificial Intelligence: A Modern Approach, 4th ed. Pearson, 2020 (Ch. 6, Constraint Satisfaction Problems)."),
   N("S. Tatham, “Simon Tatham's Portable Puzzle Collection — Light Up.” [Online]. Available: https://www.chiark.greenend.org.uk/~sgtatham/puzzles/"),
-  guide("[7]–[12]: the research papers reviewed in Section 2."),
+  N("B. Pulles, “Analysis of Akari,” B.Sc. thesis, Computing Science, Radboud University, Nijmegen, Jan. 2021. [Online]. Available: https://www.cs.ru.nl/bachelors-theses/2021/Bram_Pulles___1015194___Analysis_of_Akari.pdf"),
+  N("L. Sun, J. Browning and R. Perera, “Shedding some light on Light Up with Artificial Intelligence,” arXiv preprint arXiv:2107.10429, 2021."),
+  N("A. Uejima, S. Masuda and T. Yamamoto, “Light Up Variants are NP-Complete,” IEICE Transactions on Information and Systems, vol. E109.D, no. 3, pp. 365–373, 2026, doi: 10.1587/transinf.2025FCP0003."),
+  N("S. Katoch, S. S. Chauhan and V. Kumar, “A review on genetic algorithm: past, present, and future,” Multimedia Tools and Applications, vol. 80, pp. 8091–8126, 2021, doi: 10.1007/s11042-020-10139-6."),
+  N("C. Cotta, “Harnessing memetic algorithms: a practical guide,” TOP, vol. 33, no. 2, pp. 327–356, 2025, doi: 10.1007/s11750-024-00694-8."),
 );
 
 // ------------------------------------------------------------------ assemble
