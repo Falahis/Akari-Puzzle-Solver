@@ -11,12 +11,17 @@ Akari Puzzle Solver - command-line entry point.
 
 import argparse
 import sys
+from pathlib import Path
+
+from bootstrap import ensure_environment
+
+ensure_environment()  # fresh clone: creates .venv and installs requirements
 
 from src.board import Board
 from src.registry import list_algorithms
 from src.runner import run_algorithm
 
-DEFAULT_PUZZLE = "puzzles/puzzle_01.txt"
+DEFAULT_PUZZLE = str(Path(__file__).resolve().parent / "puzzles" / "puzzle_01.txt")
 
 
 def cmd_list(_args) -> int:

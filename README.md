@@ -277,6 +277,21 @@ Akari_Puzzle_Solver/
 
 ### How to Run
 
+Fresh clone, one command (Python 3.10+):
+
+```bash
+git clone https://github.com/Falahis/Akari-Puzzle-Solver.git
+cd Akari-Puzzle-Solver
+python main.py dashboard                       # open http://127.0.0.1:8000
+```
+
+On the first run `main.py` creates `.venv`, installs `requirements.txt` into
+it and restarts itself inside it (see `bootstrap.py`); later runs start at
+once. Use `--port N` for another port, or `--host 0.0.0.0` to reach it from
+other devices on the network.
+
+Manual setup and other commands:
+
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt

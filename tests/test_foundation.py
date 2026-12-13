@@ -184,7 +184,7 @@ class TestRegistryAndRunner(unittest.TestCase):
 
     def test_required_algorithms_registered(self):
         keys = {a.key for a in list_algorithms()}
-        self.assertTrue({"backtracking", "memetic"} <= keys)
+        self.assertTrue({"backtracking", "genetic", "memetic"} <= keys)
 
     def test_runner_validates_and_times(self):
         result = run_algorithm("_test_reference", self.board)

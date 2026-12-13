@@ -46,6 +46,9 @@ const fmtTime = (s) => (s < 1e-3 ? `${(s * 1e6).toFixed(0)} µs`
 // Placeholder of a pane's params field (every param has a default).
 const PARAM_HINTS = {
   backtracking: "",
+  genetic: "seed=1 population_size=150 max_generations=1500 " +
+           "init_bulb_rate=0.05 crossover=block add_rate=0.005 remove_rate=0.02 " +
+           "tournament_size=3 elite_count=2",
   memetic: "seed=1 population_size=30 repair_rounds=5 " +
            "init_bulb_rate=0.05 crossover=block add_rate=0.01 remove_rate=0.05 " +
            "tournament_size=3 elite_count=2",

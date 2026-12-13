@@ -1,10 +1,9 @@
 """
 Genetic Algorithm (Phase 4). Pseudocode: pseudocode/genetic.md.
 
-NOT registered in the dashboard/CLI any more (the team chose to show only
-Backtracking and the Memetic Algorithm). The code stays because the MA is
-built on it: `evolve`, `fitness` and the operators below are the MA's GA
-part. `solve` still runs the plain GA from Python for experiments.
+Registered as `genetic` (category "Evolutionary"), so the dashboard and CLI
+can run and compare it with Backtracking and the MA. The MA is built on it:
+`evolve`, `fitness` and the operators below are the MA's GA part.
 
 Chromosome: binary NumPy array, gene i <-> board.white_cells[i] (1 = bulb).
 board.state_from_chromosome / chromosome_from_state convert to and from the
@@ -44,7 +43,7 @@ from typing import Callable
 
 import numpy as np
 
-from src.registry import AlgorithmOutput
+from src.registry import AlgorithmOutput, register
 from src.validator import number_violations, overloaded_segments, unlit_cells
 
 # ----------------------------------------------------------------- fitness
@@ -218,12 +217,35 @@ def evolve(board, recorder, *, improve: Callable | None = None,
                            fitness=float(best_fit), stats=stats)
 
 
-# Not registered: the dashboard and CLI show only Backtracking and the MA.
-# The plain GA stays available here as the MA's base (and for experiments):
-#     solve(board, NullRecorder(), seed=1)
+# Plain-GA defaults (the MA keeps evolve's own defaults).
+GA_POPULATION_SIZE = 150
+GA_ADD_RATE = 0.005
+GA_REMOVE_RATE = 0.02
+GA_MAX_GENERATIONS = 1500
+
+
+@register(
+    key="genetic",
+    name="Genetic Algorithm",
+    category="Evolutionary",
+    description="Plain GA: tournament selection, block crossover, bit-flip "
+                "mutation and elitism on a binary bulb chromosome; no "
+                "deduction or repair. Stops when solved or after "
+                "max_generations (default 1500).",
+)
 def solve(board, recorder, **params) -> AlgorithmOutput:
     """Plain GA. Every keyword of `evolve` (except improve/start_genes) can be
-    passed as a param, e.g. population_size=200, crossover="uniform"."""
+    passed as a param, e.g. population_size=200, crossover="uniform".
+
+    The plain GA's defaults differ from `evolve` (which the MA also uses):
+    a bigger population, lower mutation and more generations. Measured on
+    three 10x10 puzzles x 5 seeds: 50/1%/5%/500 solved 2/15, 150/0.5%/2%/1500
+    solved 4/15; going lower still (200/0.3%/1%/2000) lost diversity and
+    did worse on puzzle_01."""
+    params.setdefault("population_size", GA_POPULATION_SIZE)
+    params.setdefault("add_rate", GA_ADD_RATE)
+    params.setdefault("remove_rate", GA_REMOVE_RATE)
+    params.setdefault("max_generations", GA_MAX_GENERATIONS)
     params.pop("improve", None)
     params.pop("start_genes", None)
     return evolve(board, recorder, **params)

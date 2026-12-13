@@ -211,7 +211,7 @@ def serve(host: str = "127.0.0.1", port: int = 8000) -> None:
                 f"Try another one, e.g.: python main.py dashboard --port {port + 10}"
             ) from None
         raise
-    print(f"Akari dashboard running at http://{host}:{port}  (Ctrl+C to stop)")
+    print(f"Akari dashboard running at http://{host}:{port}  (Ctrl+C to stop)", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

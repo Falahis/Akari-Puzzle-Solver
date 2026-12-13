@@ -1,0 +1,20 @@
+digraph G {
+  dpi=200; nodesep=0.3; ranksep=0.3;
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=10, fillcolor="#f2f2f2", color="#888888"];
+  edge [fontname="Arial", fontsize=9, color="#555555"];
+  init [label="Initialization: population_size random\nchromosomes (1 bit per white cell, 5% bulbs)", fillcolor="#fde3d4"];
+  eval0 [label="Fitness evaluation (penalties):\n5·missing + 3·extra number bulbs\n+ (bulbs−1) per segment + unlit cells"];
+  stop [label="best fitness = 0\nor generation limit?", shape=diamond, fillcolor="#fff3cd"];
+  out  [label="Return best individual\n(runner validates it)", fillcolor="#d0f1e9"];
+  elite [label="Elitism: copy the 2 best"];
+  sel  [label="Selection: tournament of 3\n(two parents)"];
+  cx   [label="Crossover: swap a random\nrectangle of the grid (block)"];
+  mut  [label="Mutation: per gene, remove bulb 5%,\nadd bulb 1%"];
+  full [label="Next population\nfull?", shape=diamond, fillcolor="#fff3cd"];
+  eval [label="Evaluate children;\nkeep best-so-far; snapshot"];
+  init -> eval0 -> stop;
+  stop -> out [label="yes"]; stop -> elite [label="no"];
+  elite -> sel -> cx -> mut -> full;
+  full -> sel [label="no"]; full -> eval [label="yes"];
+  eval -> stop [label="next generation"];
+}

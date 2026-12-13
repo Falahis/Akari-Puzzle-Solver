@@ -1,0 +1,15 @@
+algorithm,param,value,runs,success_rate,time_median_s,generations_median,violations_mean
+genetic,population_size,25,10,0.0,1.8233745,500.0,4.6
+genetic,population_size,50,10,0.0,3.6530215,500.0,2.9
+genetic,population_size,100,10,0.0,7.294429,500.0,2.8
+genetic,add_rate,0.005,10,0.0,3.5945215,500.0,3.8
+genetic,add_rate,0.01,10,0.0,3.6076825,500.0,2.9
+genetic,add_rate,0.05,10,0.0,3.791666,500.0,5.6
+genetic,crossover,block,10,0.0,3.612765,500.0,2.9
+genetic,crossover,uniform,10,0.0,3.376774,500.0,3.5
+memetic,population_size,10,10,1.0,0.2291795,44.0,0.0
+memetic,population_size,30,10,1.0,0.085307,4.0,0.0
+memetic,population_size,60,10,1.0,0.139897,3.0,0.0
+memetic,repair_rounds,1,10,1.0,0.0732395,4.5,0.0
+memetic,repair_rounds,3,10,1.0,0.08529149999999999,4.0,0.0
+memetic,repair_rounds,5,10,1.0,0.08521200000000001,4.0,0.0

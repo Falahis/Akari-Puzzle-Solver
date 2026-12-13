@@ -150,16 +150,14 @@ def solve(board, recorder, **params) -> AlgorithmOutput:
 - Do not time yourself; the runner does it.
 - New module? Add it to `ALGORITHM_MODULES` in `src/registry.py`.
 
-Registered now (the only two shown in the dashboard and CLI):
+Registered now (shown in the dashboard and CLI):
 `backtracking` (category "Backtracking", variant 1: row-major search with
-number pruning; `pseudocode/backtracking.md`) and `memetic` (category
+number pruning; `pseudocode/backtracking.md`), `genetic` (category
+"Evolutionary": the plain GA; `pseudocode/genetic.md`) and `memetic` (category
 "Evolutionary + Local Search": the GA loop through
 `genetic_algorithm.evolve(..., improve=repair)`, plus fixed-cell deduction
 and deterministic repair; `pseudocode/memetic.md`).
 
-The plain GA (`src/genetic_algorithm.py`, `pseudocode/genetic.md`) is
-deliberately NOT registered: it stays as the MA's base and can still be run
-from Python (`genetic_algorithm.solve(board, NullRecorder(), seed=1)`).
 The dashboard opens in Compare mode with Backtracking (A) vs MA (B).
 
 ## 6. Recording steps (`src/recorder.py`)
@@ -193,8 +191,9 @@ and turns into a normal result with the last snapshot's state and
 they only have to call `snapshot()` regularly, which they already do.
 There are no default limits: Backtracking runs until the search ends
 (`max_nodes=N` optional) and the MA until it solves the puzzle
-(`max_generations=N` optional); the plain GA keeps its 500-generation
-default.
+(`max_generations=N` optional); the plain GA keeps a 1500-generation
+default (population 150, add_rate 0.005, remove_rate 0.02; the MA keeps
+`evolve`'s defaults of 1% / 5%).
 
 ## 7. Runner and timing (`src/runner.py`)
 

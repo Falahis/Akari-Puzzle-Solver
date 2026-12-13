@@ -1,0 +1,27 @@
+digraph G {
+  dpi=200; nodesep=0.3; ranksep=0.28;
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=10, fillcolor="#f2f2f2", color="#888888"];
+  edge [fontname="Arial", fontsize=9, color="#555555"];
+  ded [label="Deduction (once): forced bulbs and\nforbidden cells from the numbers", fillcolor="#d0f1e9"];
+  init [label="Initialization: random chromosomes\n+ all forced bulbs"];
+  rep0 [label="Local search: REPAIR each individual", fillcolor="#d0f1e9"];
+  eval0 [label="Fitness evaluation (same as GA)"];
+  stop [label="best fitness = 0\nor generation limit?", shape=diamond, fillcolor="#fff3cd"];
+  out  [label="Return best individual\n(runner validates it)", fillcolor="#d6e6f9"];
+  ops  [label="GA operators (unchanged):\nelitism, tournament selection,\nblock crossover, mutation"];
+  subgraph cluster_r { label="REPAIR(state) — deterministic, max repair_rounds"; fontname="Arial"; fontsize=10; style="rounded"; color="#00b894";
+    r1 [label="1. Fixed cells: set forced,\nclear forbidden"];
+    r2 [label="2. Conflicts: keep one bulb\nper segment"];
+    r3 [label="3. Illumination: light every\ndark cell (best candidate)"];
+    r4 [label="4. Numbers: remove extra /\nadd missing adjacent bulbs"];
+    rq [label="fitness improved?", shape=diamond, fillcolor="#fff3cd"];
+    rk [label="keep best state seen\n(never worse)"];
+    r1 -> r2 -> r3 -> r4 -> rq; rq -> r1 [label="yes"]; rq -> rk [label="no"];
+  }
+  rep [label="Local search: REPAIR each child", fillcolor="#d0f1e9"];
+  eval [label="Evaluate children;\nkeep best-so-far; snapshot"];
+  ded -> init -> rep0 -> eval0 -> stop;
+  stop -> out [label="yes"]; stop -> ops [label="no"];
+  ops -> rep -> eval -> stop;
+  rep -> r1 [style=dashed, arrowhead=none, label=" details"];
+}

@@ -1,0 +1,26 @@
+digraph G {
+  dpi=200; nodesep=0.3; ranksep=0.32;
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=10, fillcolor="#f2f2f2", color="#888888"];
+  edge [fontname="Arial", fontsize=9, color="#555555"];
+  start [label="Start: blank state,\ncells = white cells (row-major)", shape=box, style="rounded,filled", fillcolor="#d6e6f9"];
+  skip  [label="SEARCH(k): skip cells\nthat are already LIT"];
+  end_q [label="k = end\nof cells?", shape=diamond, fillcolor="#fff3cd"];
+  valid [label="Validator:\nall cells lit?", shape=diamond, fillcolor="#fff3cd"];
+  sol   [label="Return solution", fillcolor="#d0f1e9"];
+  b1    [label="Branch 1: place bulb on cell k\n(lights its row and column)"];
+  p1    [label="Number next to a\nchanged cell broken?", shape=diamond, fillcolor="#fff3cd"];
+  r1    [label="SEARCH(k+1)\nsucceeds?", shape=diamond, fillcolor="#fff3cd"];
+  undo  [label="Backtrack: remove bulb"];
+  b2    [label="Branch 2: mark cell k\n\"no bulb\" (blocked)"];
+  p2    [label="Number next to\ncell k broken?", shape=diamond, fillcolor="#fff3cd"];
+  r2    [label="SEARCH(k+1)\nsucceeds?", shape=diamond, fillcolor="#fff3cd"];
+  fail  [label="Unblock cell k;\nreturn FALSE to the previous cell\n(top level: \"no solution exists\")", fillcolor="#fde3d4"];
+  start -> skip -> end_q;
+  end_q -> valid [label="yes"]; valid -> sol [label="yes"]; valid -> leaf_f [label="no"];
+  leaf_f [label="Return FALSE\n(backtrack)", fillcolor="#fde3d4"];
+  end_q -> b1 [label="no"];
+  b1 -> p1; p1 -> undo [label="yes (prune)"]; p1 -> r1 [label="no"];
+  r1 -> sol [label="yes"]; r1 -> undo [label="no"];
+  undo -> b2 -> p2; p2 -> fail [label="yes (prune)"]; p2 -> r2 [label="no"];
+  r2 -> sol [label="yes"]; r2 -> fail [label="no"];
+}

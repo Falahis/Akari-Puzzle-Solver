@@ -91,7 +91,8 @@ class TestRepair(unittest.TestCase):
 
 class TestMemeticRuns(unittest.TestCase):
     def test_solves_a_puzzle_the_ga_struggles_with(self):
-        # The plain GA solves this 5x5 in only 2 of 5 seeds (500 generations).
+        # The plain GA solves this 5x5 in only 2 of 5 seeds (old 500-generation
+        # defaults).
         b = Board.from_string("..1..\n.X...\n....0\n2..X.\n.....")
         for seed in range(5):
             self.assertTrue(run_algorithm("memetic", b, record=False,

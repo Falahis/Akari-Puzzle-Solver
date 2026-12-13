@@ -35,6 +35,9 @@ python main.py dashboard [--port 8000]          # web dashboard
   pause/stop checkpoint (`RunControl` in src/recorder.py), so call it
   regularly in long loops. No default iteration limits: Backtracking and
   the MA run until done unless `max_nodes` / `max_generations` is passed.
+- main.py calls `bootstrap.ensure_environment()` (stdlib only) before any
+  src/ import: on a fresh clone it creates .venv, installs requirements and
+  re-runs itself there. Keep main.py's top-level imports stdlib-only above it.
 - Session run history lives only in memory (`SESSION_HISTORY` in
   dashboard/server.py), by design.
 - `puzzles/puzzle_01.txt` and its `.solution.txt` were transcribed from
@@ -46,18 +49,25 @@ Foundation done: encoding, board, validator, registry, recorder, runner,
 dashboard (single + side-by-side compare mode), matplotlib visualization, tests.
 Phase 3 started: category "Backtracking" has variant 1 `backtracking`
 (row-major, prunes with `validator.broken_number_near`); further variants go
-in the same category and module. Phases 4-5: GA and MA are implemented, but
-only `backtracking` and `memetic` are registered (team decision: the UI shows
-just those two, Compare mode by default). The GA in src/genetic_algorithm.py
-is unregistered on purpose; the MA reuses its loop via
+in the same category and module. Phases 4-5: GA and MA are implemented and
+registered (`backtracking`, `genetic`, `memetic`; the GA was re-added to the
+UI for the report's three-way comparison; Compare mode opens with
+Backtracking vs MA). The MA reuses the GA loop via
 `genetic_algorithm.evolve(improve=...)` and adds deduction + repair. The GA
 fitness weights (5 missing / 3 extra / 1 per extra bulb in a segment / 1
-unlit) are the team's choice; do not change them silently. pseudocode/ holds
+unlit) are the team's choice; do not change them silently. Plain-GA
+defaults (GA_* constants: population 150, add 0.5%, remove 2%, 1500
+generations) were tuned up from 50/1%/5%/500; the MA keeps `evolve`'s. pseudocode/ holds
 one file per algorithm. `puzzles/puzzle_02` (14x14) was generated from a
 random valid bulb layout: solvable, may have several solutions, so tests
 check it with the validator, not by equality. src/generator.py makes random solvable puzzles (random valid bulb layout
 first, numbers read off it; uniqueness not checked), used by `main.py
 generate`, tools/generate_puzzle.py and the dashboard Generate row
-(in-memory `GENERATED_PUZZLES`). experiments/ is still empty
-(Phase 7).
+(in-memory `GENERATED_PUZZLES`). Phase 7: `python -m experiments.comparison` (8 puzzles:
+puzzle_01/02 + generated 10x10/14x14, 10 seeds for GA/MA; was ~8 min, much longer since the GA
+defaults became population 150 / 1500 generations) writes
+results/*.csv; `python -m experiments.results` makes results/summary.csv and
+results/plots/. Report: docs/report/build_report.js (needs npm `docx`)
+builds docs/report/Akari_Project_Report.docx from those plus the Graphviz
+diagrams in docs/report/figures/src/.
 Follow README section 8 phase order.

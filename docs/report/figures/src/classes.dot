@@ -1,0 +1,23 @@
+digraph G {
+  rankdir=TB; dpi=200; nodesep=0.4; ranksep=0.5;
+  node [shape=record, fontname="Arial", fontsize=9, style=filled, fillcolor="#f7f7f7", color="#888888"];
+  edge [fontname="Arial", fontsize=8, color="#555555"];
+  Board [label="{Board|grid, rows, cols\lwhite_cells, black_cells\lnumbered_cells, segments\lvisible, adjacent_whites\l|from_file(), blank_state()\lplace_bulb(), remove_bulb()\lstate_from_chromosome()\lchromosome_from_state()\l}"];
+  Validator [label="{«module» validator|validate(board, state)\lis_solution()\lunlit_cells(), bulb_conflicts()\lnumber_violations()\lbroken_number_near()\l}"];
+  Report [label="{ValidationReport|unlit, conflicts\lnumbers, on_black\l|is_valid\ltotal_violations\l}"];
+  Algorithm [label="{Algorithm|key, name, category\ldescription, func\l}"];
+  Registry [label="{«module» registry|@register(key, name, category)\lget_algorithm(), list_algorithms()\l}"];
+  Output [label="{AlgorithmOutput|state, iterations\lfitness, stats\l}"];
+  Recorder [label="{Recorder|frames, max_frames\l|snapshot(state, note, **stats)\l}"];
+  Control [label="{RunControl||pause(), resume(), stop()\lcheckpoint()\l}"];
+  Runner [label="{«module» runner|run_algorithm(key, board, **params)\l}"];
+  Result [label="{RunResult|solved, elapsed_seconds\literations, fitness\lreport, final_state, frames\l}"];
+  Solvers [label="{«solvers»|backtracking.solve()\lgenetic_algorithm.solve() / evolve()\lmemetic_algorithm.solve() + Repairer\l}"];
+  Registry -> Algorithm [label="holds *"];
+  Algorithm -> Solvers [label="func"];
+  Solvers -> Board [label="uses"]; Solvers -> Validator [label="uses"];
+  Solvers -> Recorder [label="snapshot()"]; Solvers -> Output [label="returns"];
+  Recorder -> Control [label="checkpoint"];
+  Runner -> Registry; Runner -> Validator [label="judges"]; Runner -> Result [label="creates"];
+  Result -> Report [arrowhead=diamond]; Validator -> Report [label="creates"];
+}

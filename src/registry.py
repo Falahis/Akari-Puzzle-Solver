@@ -40,6 +40,7 @@ import numpy as np
 # Modules that contain @register-ed algorithms. Imported by load_algorithms().
 ALGORITHM_MODULES = [
     "src.backtracking",
+    "src.genetic_algorithm",
     "src.memetic_algorithm",
 ]
 

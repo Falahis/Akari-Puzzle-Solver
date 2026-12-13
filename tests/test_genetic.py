@@ -112,7 +112,7 @@ class TestOperators(unittest.TestCase):
 
 
 class TestGeneticRuns(unittest.TestCase):
-    """The GA is not registered (not in the UI), so it is called directly."""
+    """Plain GA runs (also registered as `genetic`)."""
 
     def test_solves_a_small_puzzle(self):
         # solvable (backtracking agrees); seed 0 solves it in a few generations

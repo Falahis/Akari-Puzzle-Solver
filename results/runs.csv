@@ -1,0 +1,169 @@
+puzzle,size,white_cells,numbered_cells,algorithm,seed,solved,time_s,iterations,evaluations,violations,fitness,pruned,backtracks,forced,forbidden,result
+puzzle_01,10x10,76,13,backtracking,,1,0.010769,566,,0,,498,522,,,solution found
+puzzle_01,10x10,76,13,genetic,1,0,3.802525,500,25050,4,4,,,,,stopped: 500 generations reached
+puzzle_01,10x10,76,13,genetic,2,0,3.642572,500,25050,2,2,,,,,stopped: 500 generations reached
+puzzle_01,10x10,76,13,genetic,3,0,3.90591,500,25050,1,1,,,,,stopped: 500 generations reached
+puzzle_01,10x10,76,13,genetic,4,0,3.643619,500,25050,4,4,,,,,stopped: 500 generations reached
+puzzle_01,10x10,76,13,genetic,5,0,3.654565,500,25050,5,5,,,,,stopped: 500 generations reached
+puzzle_01,10x10,76,13,genetic,6,0,3.618112,500,25050,1,1,,,,,stopped: 500 generations reached
+puzzle_01,10x10,76,13,genetic,7,0,3.65228,500,25050,4,4,,,,,stopped: 500 generations reached
+puzzle_01,10x10,76,13,genetic,8,0,3.648879,500,25050,4,6,,,,,stopped: 500 generations reached
+puzzle_01,10x10,76,13,genetic,9,0,3.6103,500,25050,2,2,,,,,stopped: 500 generations reached
+puzzle_01,10x10,76,13,genetic,10,0,3.631205,500,25050,2,2,,,,,stopped: 500 generations reached
+puzzle_01,10x10,76,13,memetic,1,1,0.211978,12,390,0,0,,,7,42,solution found
+puzzle_01,10x10,76,13,memetic,2,1,0.135516,7,240,0,0,,,7,42,solution found
+puzzle_01,10x10,76,13,memetic,3,1,0.087226,4,150,0,0,,,7,42,solution found
+puzzle_01,10x10,76,13,memetic,4,1,0.055095,2,90,0,0,,,7,42,solution found
+puzzle_01,10x10,76,13,memetic,5,1,0.087552,4,150,0,0,,,7,42,solution found
+puzzle_01,10x10,76,13,memetic,6,1,0.05628,2,90,0,0,,,7,42,solution found
+puzzle_01,10x10,76,13,memetic,7,1,0.055476,2,90,0,0,,,7,42,solution found
+puzzle_01,10x10,76,13,memetic,8,1,0.055148,2,90,0,0,,,7,42,solution found
+puzzle_01,10x10,76,13,memetic,9,1,0.100627,5,180,0,0,,,7,42,solution found
+puzzle_01,10x10,76,13,memetic,10,1,0.084481,4,150,0,0,,,7,42,solution found
+puzzle_02,14x14,146,34,backtracking,,1,1.372808,36691,,0,,24473,30566,,,solution found
+puzzle_02,14x14,146,34,genetic,1,0,6.436097,500,25050,13,12,,,,,stopped: 500 generations reached
+puzzle_02,14x14,146,34,genetic,2,0,6.38567,500,25050,7,7,,,,,stopped: 500 generations reached
+puzzle_02,14x14,146,34,genetic,3,0,6.280277,500,25050,8,9,,,,,stopped: 500 generations reached
+puzzle_02,14x14,146,34,genetic,4,0,6.273907,500,25050,10,11,,,,,stopped: 500 generations reached
+puzzle_02,14x14,146,34,genetic,5,0,6.323203,500,25050,14,17,,,,,stopped: 500 generations reached
+puzzle_02,14x14,146,34,genetic,6,0,6.31265,500,25050,9,8,,,,,stopped: 500 generations reached
+puzzle_02,14x14,146,34,genetic,7,0,6.317367,500,25050,14,13,,,,,stopped: 500 generations reached
+puzzle_02,14x14,146,34,genetic,8,0,6.349673,500,25050,9,11,,,,,stopped: 500 generations reached
+puzzle_02,14x14,146,34,genetic,9,0,6.354414,500,25050,4,6,,,,,stopped: 500 generations reached
+puzzle_02,14x14,146,34,genetic,10,0,6.397089,500,25050,13,13,,,,,stopped: 500 generations reached
+puzzle_02,14x14,146,34,memetic,1,1,0.192088,4,150,0,0,,,9,57,solution found
+puzzle_02,14x14,146,34,memetic,2,1,0.168421,3,120,0,0,,,9,57,solution found
+puzzle_02,14x14,146,34,memetic,3,1,0.130247,2,90,0,0,,,9,57,solution found
+puzzle_02,14x14,146,34,memetic,4,1,0.130616,2,90,0,0,,,9,57,solution found
+puzzle_02,14x14,146,34,memetic,5,1,0.095593,1,60,0,0,,,9,57,solution found
+puzzle_02,14x14,146,34,memetic,6,1,0.055808,0,30,0,0,,,9,57,solution found
+puzzle_02,14x14,146,34,memetic,7,1,0.056393,0,30,0,0,,,9,57,solution found
+puzzle_02,14x14,146,34,memetic,8,1,0.167484,3,120,0,0,,,9,57,solution found
+puzzle_02,14x14,146,34,memetic,9,1,0.129312,2,90,0,0,,,9,57,solution found
+puzzle_02,14x14,146,34,memetic,10,1,0.124868,2,90,0,0,,,9,57,solution found
+gen_10x10_s1,10x10,81,14,backtracking,,1,0.001088,56,,0,,36,36,,,solution found
+gen_10x10_s1,10x10,81,14,genetic,1,0,3.922107,500,25050,2,2,,,,,stopped: 500 generations reached
+gen_10x10_s1,10x10,81,14,genetic,2,0,3.890163,500,25050,2,2,,,,,stopped: 500 generations reached
+gen_10x10_s1,10x10,81,14,genetic,3,0,3.83299,500,25050,2,2,,,,,stopped: 500 generations reached
+gen_10x10_s1,10x10,81,14,genetic,4,0,3.891841,500,25050,3,3,,,,,stopped: 500 generations reached
+gen_10x10_s1,10x10,81,14,genetic,5,0,3.905589,500,25050,2,2,,,,,stopped: 500 generations reached
+gen_10x10_s1,10x10,81,14,genetic,6,0,3.891344,500,25050,4,4,,,,,stopped: 500 generations reached
+gen_10x10_s1,10x10,81,14,genetic,7,0,3.885251,500,25050,2,2,,,,,stopped: 500 generations reached
+gen_10x10_s1,10x10,81,14,genetic,8,0,3.893286,500,25050,1,1,,,,,stopped: 500 generations reached
+gen_10x10_s1,10x10,81,14,genetic,9,0,3.918316,500,25050,3,3,,,,,stopped: 500 generations reached
+gen_10x10_s1,10x10,81,14,genetic,10,0,3.911498,500,25050,2,2,,,,,stopped: 500 generations reached
+gen_10x10_s1,10x10,81,14,memetic,1,1,0.042977,0,30,0,0,,,1,5,solution found
+gen_10x10_s1,10x10,81,14,memetic,2,1,0.096799,2,90,0,0,,,1,5,solution found
+gen_10x10_s1,10x10,81,14,memetic,3,1,0.070065,1,60,0,0,,,1,5,solution found
+gen_10x10_s1,10x10,81,14,memetic,4,1,0.087949,2,90,0,0,,,1,5,solution found
+gen_10x10_s1,10x10,81,14,memetic,5,1,0.040665,0,30,0,0,,,1,5,solution found
+gen_10x10_s1,10x10,81,14,memetic,6,1,0.069592,1,60,0,0,,,1,5,solution found
+gen_10x10_s1,10x10,81,14,memetic,7,1,0.194306,7,240,0,0,,,1,5,solution found
+gen_10x10_s1,10x10,81,14,memetic,8,1,0.13992,4,150,0,0,,,1,5,solution found
+gen_10x10_s1,10x10,81,14,memetic,9,1,0.11311,3,120,0,0,,,1,5,solution found
+gen_10x10_s1,10x10,81,14,memetic,10,1,0.048108,0,30,0,0,,,1,5,solution found
+gen_10x10_s2,10x10,77,12,backtracking,,1,0.00114,51,,0,,31,33,,,solution found
+gen_10x10_s2,10x10,77,12,genetic,1,0,3.683036,500,25050,1,1,,,,,stopped: 500 generations reached
+gen_10x10_s2,10x10,77,12,genetic,2,1,2.87222,389,19500,0,0,,,,,solution found
+gen_10x10_s2,10x10,77,12,genetic,3,1,1.25511,169,8500,0,0,,,,,solution found
+gen_10x10_s2,10x10,77,12,genetic,4,0,3.64721,500,25050,1,1,,,,,stopped: 500 generations reached
+gen_10x10_s2,10x10,77,12,genetic,5,1,0.988218,133,6700,0,0,,,,,solution found
+gen_10x10_s2,10x10,77,12,genetic,6,0,3.708802,500,25050,1,1,,,,,stopped: 500 generations reached
+gen_10x10_s2,10x10,77,12,genetic,7,1,0.708952,96,4850,0,0,,,,,solution found
+gen_10x10_s2,10x10,77,12,genetic,8,1,0.316904,42,2150,0,0,,,,,solution found
+gen_10x10_s2,10x10,77,12,genetic,9,1,0.242054,32,1650,0,0,,,,,solution found
+gen_10x10_s2,10x10,77,12,genetic,10,0,3.684608,500,25050,3,5,,,,,stopped: 500 generations reached
+gen_10x10_s2,10x10,77,12,memetic,1,1,0.022226,0,30,0,0,,,4,24,solution found
+gen_10x10_s2,10x10,77,12,memetic,2,1,0.021729,0,30,0,0,,,4,24,solution found
+gen_10x10_s2,10x10,77,12,memetic,3,1,0.020372,0,30,0,0,,,4,24,solution found
+gen_10x10_s2,10x10,77,12,memetic,4,1,0.021269,0,30,0,0,,,4,24,solution found
+gen_10x10_s2,10x10,77,12,memetic,5,1,0.021645,0,30,0,0,,,4,24,solution found
+gen_10x10_s2,10x10,77,12,memetic,6,1,0.020882,0,30,0,0,,,4,24,solution found
+gen_10x10_s2,10x10,77,12,memetic,7,1,0.023226,0,30,0,0,,,4,24,solution found
+gen_10x10_s2,10x10,77,12,memetic,8,1,0.021167,0,30,0,0,,,4,24,solution found
+gen_10x10_s2,10x10,77,12,memetic,9,1,0.021696,0,30,0,0,,,4,24,solution found
+gen_10x10_s2,10x10,77,12,memetic,10,1,0.021384,0,30,0,0,,,4,24,solution found
+gen_10x10_s3,10x10,81,10,backtracking,,1,0.002378,91,,0,,74,74,,,solution found
+gen_10x10_s3,10x10,81,10,genetic,1,1,0.570681,74,3750,0,0,,,,,solution found
+gen_10x10_s3,10x10,81,10,genetic,2,0,3.817706,500,25050,2,2,,,,,stopped: 500 generations reached
+gen_10x10_s3,10x10,81,10,genetic,3,1,0.682308,89,4500,0,0,,,,,solution found
+gen_10x10_s3,10x10,81,10,genetic,4,0,3.796264,500,25050,2,2,,,,,stopped: 500 generations reached
+gen_10x10_s3,10x10,81,10,genetic,5,0,3.827079,500,25050,2,2,,,,,stopped: 500 generations reached
+gen_10x10_s3,10x10,81,10,genetic,6,1,0.783091,102,5150,0,0,,,,,solution found
+gen_10x10_s3,10x10,81,10,genetic,7,0,3.788609,500,25050,2,2,,,,,stopped: 500 generations reached
+gen_10x10_s3,10x10,81,10,genetic,8,0,3.819944,500,25050,1,1,,,,,stopped: 500 generations reached
+gen_10x10_s3,10x10,81,10,genetic,9,1,1.657484,215,10800,0,0,,,,,solution found
+gen_10x10_s3,10x10,81,10,genetic,10,0,3.818192,500,25050,3,3,,,,,stopped: 500 generations reached
+gen_10x10_s3,10x10,81,10,memetic,1,1,0.031734,0,30,0,0,,,4,22,solution found
+gen_10x10_s3,10x10,81,10,memetic,2,1,0.03196,0,30,0,0,,,4,22,solution found
+gen_10x10_s3,10x10,81,10,memetic,3,1,0.032385,0,30,0,0,,,4,22,solution found
+gen_10x10_s3,10x10,81,10,memetic,4,1,0.03181,0,30,0,0,,,4,22,solution found
+gen_10x10_s3,10x10,81,10,memetic,5,1,0.033919,0,30,0,0,,,4,22,solution found
+gen_10x10_s3,10x10,81,10,memetic,6,1,0.03063,0,30,0,0,,,4,22,solution found
+gen_10x10_s3,10x10,81,10,memetic,7,1,0.032391,0,30,0,0,,,4,22,solution found
+gen_10x10_s3,10x10,81,10,memetic,8,1,0.032001,0,30,0,0,,,4,22,solution found
+gen_10x10_s3,10x10,81,10,memetic,9,1,0.031679,0,30,0,0,,,4,22,solution found
+gen_10x10_s3,10x10,81,10,memetic,10,1,0.033078,0,30,0,0,,,4,22,solution found
+gen_14x14_s1,14x14,165,19,backtracking,,1,0.170453,7678,,0,,7650,7650,,,solution found
+gen_14x14_s1,14x14,165,19,genetic,1,0,6.792652,500,25050,8,8,,,,,stopped: 500 generations reached
+gen_14x14_s1,14x14,165,19,genetic,2,0,6.803368,500,25050,4,4,,,,,stopped: 500 generations reached
+gen_14x14_s1,14x14,165,19,genetic,3,0,6.777183,500,25050,7,6,,,,,stopped: 500 generations reached
+gen_14x14_s1,14x14,165,19,genetic,4,0,6.696312,500,25050,7,6,,,,,stopped: 500 generations reached
+gen_14x14_s1,14x14,165,19,genetic,5,0,6.804404,500,25050,7,7,,,,,stopped: 500 generations reached
+gen_14x14_s1,14x14,165,19,genetic,6,0,6.881355,500,25050,9,8,,,,,stopped: 500 generations reached
+gen_14x14_s1,14x14,165,19,genetic,7,0,6.853046,500,25050,14,11,,,,,stopped: 500 generations reached
+gen_14x14_s1,14x14,165,19,genetic,8,0,6.838998,500,25050,11,10,,,,,stopped: 500 generations reached
+gen_14x14_s1,14x14,165,19,genetic,9,0,6.774777,500,25050,6,6,,,,,stopped: 500 generations reached
+gen_14x14_s1,14x14,165,19,genetic,10,0,6.791759,500,25050,11,9,,,,,stopped: 500 generations reached
+gen_14x14_s1,14x14,165,19,memetic,1,1,0.283237,5,180,0,0,,,0,17,solution found
+gen_14x14_s1,14x14,165,19,memetic,2,1,2.316262,62,1890,0,0,,,0,17,solution found
+gen_14x14_s1,14x14,165,19,memetic,3,1,0.198306,3,120,0,0,,,0,17,solution found
+gen_14x14_s1,14x14,165,19,memetic,4,1,0.079291,0,30,0,0,,,0,17,solution found
+gen_14x14_s1,14x14,165,19,memetic,5,1,7.889993,215,6480,0,0,,,0,17,solution found
+gen_14x14_s1,14x14,165,19,memetic,6,1,0.076733,0,30,0,0,,,0,17,solution found
+gen_14x14_s1,14x14,165,19,memetic,7,1,0.080342,0,30,0,0,,,0,17,solution found
+gen_14x14_s1,14x14,165,19,memetic,8,1,0.082077,0,30,0,0,,,0,17,solution found
+gen_14x14_s1,14x14,165,19,memetic,9,1,0.082064,0,30,0,0,,,0,17,solution found
+gen_14x14_s1,14x14,165,19,memetic,10,1,0.082816,0,30,0,0,,,0,17,solution found
+gen_14x14_s2,14x14,155,27,backtracking,,1,7.880711,158239,,0,,73267,115738,,,solution found
+gen_14x14_s2,14x14,155,27,genetic,1,0,6.432996,500,25050,6,6,,,,,stopped: 500 generations reached
+gen_14x14_s2,14x14,155,27,genetic,2,0,6.501326,500,25050,5,5,,,,,stopped: 500 generations reached
+gen_14x14_s2,14x14,155,27,genetic,3,0,6.429348,500,25050,6,6,,,,,stopped: 500 generations reached
+gen_14x14_s2,14x14,155,27,genetic,4,0,6.461701,500,25050,5,5,,,,,stopped: 500 generations reached
+gen_14x14_s2,14x14,155,27,genetic,5,0,6.491955,500,25050,12,11,,,,,stopped: 500 generations reached
+gen_14x14_s2,14x14,155,27,genetic,6,0,6.413791,500,25050,8,8,,,,,stopped: 500 generations reached
+gen_14x14_s2,14x14,155,27,genetic,7,0,6.397896,500,25050,3,2,,,,,stopped: 500 generations reached
+gen_14x14_s2,14x14,155,27,genetic,8,0,6.422608,500,25050,8,8,,,,,stopped: 500 generations reached
+gen_14x14_s2,14x14,155,27,genetic,9,0,6.436086,500,25050,4,4,,,,,stopped: 500 generations reached
+gen_14x14_s2,14x14,155,27,genetic,10,0,6.459124,500,25050,2,4,,,,,stopped: 500 generations reached
+gen_14x14_s2,14x14,155,27,memetic,1,1,0.069982,0,30,0,0,,,0,31,solution found
+gen_14x14_s2,14x14,155,27,memetic,2,1,0.070403,0,30,0,0,,,0,31,solution found
+gen_14x14_s2,14x14,155,27,memetic,3,1,0.07026,0,30,0,0,,,0,31,solution found
+gen_14x14_s2,14x14,155,27,memetic,4,1,0.071014,0,30,0,0,,,0,31,solution found
+gen_14x14_s2,14x14,155,27,memetic,5,1,0.109537,1,60,0,0,,,0,31,solution found
+gen_14x14_s2,14x14,155,27,memetic,6,1,0.107896,1,60,0,0,,,0,31,solution found
+gen_14x14_s2,14x14,155,27,memetic,7,1,0.070247,0,30,0,0,,,0,31,solution found
+gen_14x14_s2,14x14,155,27,memetic,8,1,0.181076,3,120,0,0,,,0,31,solution found
+gen_14x14_s2,14x14,155,27,memetic,9,1,0.10364,1,60,0,0,,,0,31,solution found
+gen_14x14_s2,14x14,155,27,memetic,10,1,0.071491,0,30,0,0,,,0,31,solution found
+gen_14x14_s3,14x14,162,19,backtracking,,0,63.621136,1000000,,12,,234987,617483,,,stopped: node limit (1000000) reached
+gen_14x14_s3,14x14,162,19,genetic,1,0,6.573579,500,25050,5,7,,,,,stopped: 500 generations reached
+gen_14x14_s3,14x14,162,19,genetic,2,0,6.485151,500,25050,1,1,,,,,stopped: 500 generations reached
+gen_14x14_s3,14x14,162,19,genetic,3,0,6.493317,500,25050,2,2,,,,,stopped: 500 generations reached
+gen_14x14_s3,14x14,162,19,genetic,4,0,6.562372,500,25050,5,7,,,,,stopped: 500 generations reached
+gen_14x14_s3,14x14,162,19,genetic,5,0,6.490477,500,25050,3,3,,,,,stopped: 500 generations reached
+gen_14x14_s3,14x14,162,19,genetic,6,0,6.604846,500,25050,8,7,,,,,stopped: 500 generations reached
+gen_14x14_s3,14x14,162,19,genetic,7,0,6.537947,500,25050,3,3,,,,,stopped: 500 generations reached
+gen_14x14_s3,14x14,162,19,genetic,8,0,6.59051,500,25050,6,6,,,,,stopped: 500 generations reached
+gen_14x14_s3,14x14,162,19,genetic,9,0,6.498737,500,25050,4,4,,,,,stopped: 500 generations reached
+gen_14x14_s3,14x14,162,19,genetic,10,0,6.53067,500,25050,4,4,,,,,stopped: 500 generations reached
+gen_14x14_s3,14x14,162,19,memetic,1,1,0.055862,0,30,0,0,,,2,32,solution found
+gen_14x14_s3,14x14,162,19,memetic,2,1,0.054777,0,30,0,0,,,2,32,solution found
+gen_14x14_s3,14x14,162,19,memetic,3,1,0.053333,0,30,0,0,,,2,32,solution found
+gen_14x14_s3,14x14,162,19,memetic,4,1,0.053536,0,30,0,0,,,2,32,solution found
+gen_14x14_s3,14x14,162,19,memetic,5,1,0.054281,0,30,0,0,,,2,32,solution found
+gen_14x14_s3,14x14,162,19,memetic,6,1,0.05263,0,30,0,0,,,2,32,solution found
+gen_14x14_s3,14x14,162,19,memetic,7,1,0.053426,0,30,0,0,,,2,32,solution found
+gen_14x14_s3,14x14,162,19,memetic,8,1,0.056095,0,30,0,0,,,2,32,solution found
+gen_14x14_s3,14x14,162,19,memetic,9,1,0.056534,0,30,0,0,,,2,32,solution found
+gen_14x14_s3,14x14,162,19,memetic,10,1,0.055963,0,30,0,0,,,2,32,solution found

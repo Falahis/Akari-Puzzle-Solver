@@ -1,0 +1,30 @@
+digraph G {
+  rankdir=LR; nodesep=0.35; ranksep=0.45; dpi=200;
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, fillcolor="#f2f2f2", color="#888888"];
+  edge [fontname="Arial", fontsize=9, color="#555555"];
+  subgraph cluster_in { label="Input"; fontname="Arial"; fontsize=11; style="rounded,dashed"; color="#aaaaaa";
+    file [label="Puzzle file\n(puzzles/*.txt)"];
+    gen  [label="Puzzle generator\n(random solvable)"];
+  }
+  board [label="Board\nparse + input validation\n(cells, segments, numbers)", fillcolor="#e3eefb"];
+  subgraph cluster_alg { label="AI algorithm (registry)"; fontname="Arial"; fontsize=11; style="rounded"; color="#aaaaaa";
+    bt [label="Backtracking", fillcolor="#d6e6f9"];
+    ga [label="Genetic\nAlgorithm", fillcolor="#fde3d4"];
+    ma [label="Memetic\nAlgorithm", fillcolor="#d0f1e9"];
+  }
+  rec [label="Recorder\nsnapshots +\npause / stop"];
+  run [label="Runner\ntiming"];
+  val [label="Validator\n(single source\nof the rules)", fillcolor="#fff3cd"];
+  res [label="RunResult\nsolved, time,\niterations, fitness,\nviolations"];
+  subgraph cluster_out { label="Output"; fontname="Arial"; fontsize=11; style="rounded,dashed"; color="#aaaaaa";
+    dash [label="Web dashboard\n(replay, compare)"];
+    cli  [label="CLI + PNG"];
+    exp  [label="Experiments\n(CSV + plots)"];
+  }
+  file -> board; gen -> board;
+  board -> bt; board -> ga; board -> ma;
+  bt -> rec [style=dashed]; ga -> rec [style=dashed]; ma -> rec [style=dashed];
+  bt -> run; ga -> run; ma -> run;
+  run -> val [label="final state"]; val -> res;
+  res -> dash; res -> cli; res -> exp;
+}

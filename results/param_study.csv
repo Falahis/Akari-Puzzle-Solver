@@ -1,0 +1,141 @@
+puzzle,size,white_cells,numbered_cells,algorithm,seed,solved,time_s,iterations,evaluations,violations,fitness,pruned,backtracks,forced,forbidden,result,param,value
+puzzle_01,10x10,76,13,genetic,1,0,1.827368,500,12525,6,6,,,,,stopped: 500 generations reached,population_size,25
+puzzle_01,10x10,76,13,genetic,2,0,1.811034,500,12525,7,9,,,,,stopped: 500 generations reached,population_size,25
+puzzle_01,10x10,76,13,genetic,3,0,1.822951,500,12525,4,6,,,,,stopped: 500 generations reached,population_size,25
+puzzle_01,10x10,76,13,genetic,4,0,1.823798,500,12525,5,5,,,,,stopped: 500 generations reached,population_size,25
+puzzle_01,10x10,76,13,genetic,5,0,1.834874,500,12525,4,6,,,,,stopped: 500 generations reached,population_size,25
+puzzle_01,10x10,76,13,genetic,6,0,1.82829,500,12525,4,6,,,,,stopped: 500 generations reached,population_size,25
+puzzle_01,10x10,76,13,genetic,7,0,1.822202,500,12525,3,3,,,,,stopped: 500 generations reached,population_size,25
+puzzle_01,10x10,76,13,genetic,8,0,1.807353,500,12525,6,8,,,,,stopped: 500 generations reached,population_size,25
+puzzle_01,10x10,76,13,genetic,9,0,1.826364,500,12525,3,5,,,,,stopped: 500 generations reached,population_size,25
+puzzle_01,10x10,76,13,genetic,10,0,1.812266,500,12525,4,4,,,,,stopped: 500 generations reached,population_size,25
+puzzle_01,10x10,76,13,genetic,1,0,3.650355,500,25050,4,4,,,,,stopped: 500 generations reached,population_size,50
+puzzle_01,10x10,76,13,genetic,2,0,3.660583,500,25050,2,2,,,,,stopped: 500 generations reached,population_size,50
+puzzle_01,10x10,76,13,genetic,3,0,3.655688,500,25050,1,1,,,,,stopped: 500 generations reached,population_size,50
+puzzle_01,10x10,76,13,genetic,4,0,3.668092,500,25050,4,4,,,,,stopped: 500 generations reached,population_size,50
+puzzle_01,10x10,76,13,genetic,5,0,3.67571,500,25050,5,5,,,,,stopped: 500 generations reached,population_size,50
+puzzle_01,10x10,76,13,genetic,6,0,3.640273,500,25050,1,1,,,,,stopped: 500 generations reached,population_size,50
+puzzle_01,10x10,76,13,genetic,7,0,3.649875,500,25050,4,4,,,,,stopped: 500 generations reached,population_size,50
+puzzle_01,10x10,76,13,genetic,8,0,3.660175,500,25050,4,6,,,,,stopped: 500 generations reached,population_size,50
+puzzle_01,10x10,76,13,genetic,9,0,3.623866,500,25050,2,2,,,,,stopped: 500 generations reached,population_size,50
+puzzle_01,10x10,76,13,genetic,10,0,3.6483,500,25050,2,2,,,,,stopped: 500 generations reached,population_size,50
+puzzle_01,10x10,76,13,genetic,1,0,7.383505,500,50100,3,3,,,,,stopped: 500 generations reached,population_size,100
+puzzle_01,10x10,76,13,genetic,2,0,7.357522,500,50100,4,4,,,,,stopped: 500 generations reached,population_size,100
+puzzle_01,10x10,76,13,genetic,3,0,7.303751,500,50100,3,3,,,,,stopped: 500 generations reached,population_size,100
+puzzle_01,10x10,76,13,genetic,4,0,7.283045,500,50100,2,2,,,,,stopped: 500 generations reached,population_size,100
+puzzle_01,10x10,76,13,genetic,5,0,7.300649,500,50100,4,4,,,,,stopped: 500 generations reached,population_size,100
+puzzle_01,10x10,76,13,genetic,6,0,7.275991,500,50100,1,1,,,,,stopped: 500 generations reached,population_size,100
+puzzle_01,10x10,76,13,genetic,7,0,7.220289,500,50100,2,2,,,,,stopped: 500 generations reached,population_size,100
+puzzle_01,10x10,76,13,genetic,8,0,7.246632,500,50100,3,3,,,,,stopped: 500 generations reached,population_size,100
+puzzle_01,10x10,76,13,genetic,9,0,7.288209,500,50100,4,4,,,,,stopped: 500 generations reached,population_size,100
+puzzle_01,10x10,76,13,genetic,10,0,7.328018,500,50100,2,4,,,,,stopped: 500 generations reached,population_size,100
+puzzle_01,10x10,76,13,genetic,1,0,3.625983,500,25050,3,3,,,,,stopped: 500 generations reached,add_rate,0.005
+puzzle_01,10x10,76,13,genetic,2,0,3.618012,500,25050,3,3,,,,,stopped: 500 generations reached,add_rate,0.005
+puzzle_01,10x10,76,13,genetic,3,0,3.591451,500,25050,5,5,,,,,stopped: 500 generations reached,add_rate,0.005
+puzzle_01,10x10,76,13,genetic,4,0,3.621107,500,25050,4,6,,,,,stopped: 500 generations reached,add_rate,0.005
+puzzle_01,10x10,76,13,genetic,5,0,3.573013,500,25050,5,5,,,,,stopped: 500 generations reached,add_rate,0.005
+puzzle_01,10x10,76,13,genetic,6,0,3.565212,500,25050,5,5,,,,,stopped: 500 generations reached,add_rate,0.005
+puzzle_01,10x10,76,13,genetic,7,0,3.601353,500,25050,1,1,,,,,stopped: 500 generations reached,add_rate,0.005
+puzzle_01,10x10,76,13,genetic,8,0,3.563621,500,25050,4,6,,,,,stopped: 500 generations reached,add_rate,0.005
+puzzle_01,10x10,76,13,genetic,9,0,3.597592,500,25050,5,7,,,,,stopped: 500 generations reached,add_rate,0.005
+puzzle_01,10x10,76,13,genetic,10,0,3.575739,500,25050,3,3,,,,,stopped: 500 generations reached,add_rate,0.005
+puzzle_01,10x10,76,13,genetic,1,0,3.596823,500,25050,4,4,,,,,stopped: 500 generations reached,add_rate,0.01
+puzzle_01,10x10,76,13,genetic,2,0,3.60516,500,25050,2,2,,,,,stopped: 500 generations reached,add_rate,0.01
+puzzle_01,10x10,76,13,genetic,3,0,3.616574,500,25050,1,1,,,,,stopped: 500 generations reached,add_rate,0.01
+puzzle_01,10x10,76,13,genetic,4,0,3.610205,500,25050,4,4,,,,,stopped: 500 generations reached,add_rate,0.01
+puzzle_01,10x10,76,13,genetic,5,0,3.625383,500,25050,5,5,,,,,stopped: 500 generations reached,add_rate,0.01
+puzzle_01,10x10,76,13,genetic,6,0,3.601181,500,25050,1,1,,,,,stopped: 500 generations reached,add_rate,0.01
+puzzle_01,10x10,76,13,genetic,7,0,3.610328,500,25050,4,4,,,,,stopped: 500 generations reached,add_rate,0.01
+puzzle_01,10x10,76,13,genetic,8,0,3.630954,500,25050,4,6,,,,,stopped: 500 generations reached,add_rate,0.01
+puzzle_01,10x10,76,13,genetic,9,0,3.58307,500,25050,2,2,,,,,stopped: 500 generations reached,add_rate,0.01
+puzzle_01,10x10,76,13,genetic,10,0,3.60494,500,25050,2,2,,,,,stopped: 500 generations reached,add_rate,0.01
+puzzle_01,10x10,76,13,genetic,1,0,3.819401,500,25050,7,6,,,,,stopped: 500 generations reached,add_rate,0.05
+puzzle_01,10x10,76,13,genetic,2,0,3.789382,500,25050,4,4,,,,,stopped: 500 generations reached,add_rate,0.05
+puzzle_01,10x10,76,13,genetic,3,0,3.789143,500,25050,6,5,,,,,stopped: 500 generations reached,add_rate,0.05
+puzzle_01,10x10,76,13,genetic,4,0,3.810501,500,25050,9,10,,,,,stopped: 500 generations reached,add_rate,0.05
+puzzle_01,10x10,76,13,genetic,5,0,3.78993,500,25050,6,8,,,,,stopped: 500 generations reached,add_rate,0.05
+puzzle_01,10x10,76,13,genetic,6,0,3.808783,500,25050,5,5,,,,,stopped: 500 generations reached,add_rate,0.05
+puzzle_01,10x10,76,13,genetic,7,0,3.77698,500,25050,7,6,,,,,stopped: 500 generations reached,add_rate,0.05
+puzzle_01,10x10,76,13,genetic,8,0,3.793402,500,25050,5,7,,,,,stopped: 500 generations reached,add_rate,0.05
+puzzle_01,10x10,76,13,genetic,9,0,3.784772,500,25050,3,5,,,,,stopped: 500 generations reached,add_rate,0.05
+puzzle_01,10x10,76,13,genetic,10,0,3.812617,500,25050,4,4,,,,,stopped: 500 generations reached,add_rate,0.05
+puzzle_01,10x10,76,13,genetic,1,0,3.605568,500,25050,4,4,,,,,stopped: 500 generations reached,crossover,block
+puzzle_01,10x10,76,13,genetic,2,0,3.621389,500,25050,2,2,,,,,stopped: 500 generations reached,crossover,block
+puzzle_01,10x10,76,13,genetic,3,0,3.615892,500,25050,1,1,,,,,stopped: 500 generations reached,crossover,block
+puzzle_01,10x10,76,13,genetic,4,0,3.612137,500,25050,4,4,,,,,stopped: 500 generations reached,crossover,block
+puzzle_01,10x10,76,13,genetic,5,0,3.626476,500,25050,5,5,,,,,stopped: 500 generations reached,crossover,block
+puzzle_01,10x10,76,13,genetic,6,0,3.595962,500,25050,1,1,,,,,stopped: 500 generations reached,crossover,block
+puzzle_01,10x10,76,13,genetic,7,0,3.618734,500,25050,4,4,,,,,stopped: 500 generations reached,crossover,block
+puzzle_01,10x10,76,13,genetic,8,0,3.613393,500,25050,4,6,,,,,stopped: 500 generations reached,crossover,block
+puzzle_01,10x10,76,13,genetic,9,0,3.585424,500,25050,2,2,,,,,stopped: 500 generations reached,crossover,block
+puzzle_01,10x10,76,13,genetic,10,0,3.604785,500,25050,2,2,,,,,stopped: 500 generations reached,crossover,block
+puzzle_01,10x10,76,13,genetic,1,0,3.368963,500,25050,3,5,,,,,stopped: 500 generations reached,crossover,uniform
+puzzle_01,10x10,76,13,genetic,2,0,3.380704,500,25050,3,3,,,,,stopped: 500 generations reached,crossover,uniform
+puzzle_01,10x10,76,13,genetic,3,0,3.381551,500,25050,3,3,,,,,stopped: 500 generations reached,crossover,uniform
+puzzle_01,10x10,76,13,genetic,4,0,3.372844,500,25050,2,2,,,,,stopped: 500 generations reached,crossover,uniform
+puzzle_01,10x10,76,13,genetic,5,0,3.366328,500,25050,6,8,,,,,stopped: 500 generations reached,crossover,uniform
+puzzle_01,10x10,76,13,genetic,6,0,3.355536,500,25050,5,5,,,,,stopped: 500 generations reached,crossover,uniform
+puzzle_01,10x10,76,13,genetic,7,0,3.368522,500,25050,4,4,,,,,stopped: 500 generations reached,crossover,uniform
+puzzle_01,10x10,76,13,genetic,8,0,3.386215,500,25050,4,6,,,,,stopped: 500 generations reached,crossover,uniform
+puzzle_01,10x10,76,13,genetic,9,0,3.384464,500,25050,3,3,,,,,stopped: 500 generations reached,crossover,uniform
+puzzle_01,10x10,76,13,genetic,10,0,3.384942,500,25050,2,2,,,,,stopped: 500 generations reached,crossover,uniform
+puzzle_01,10x10,76,13,memetic,1,1,0.265735,50,510,0,0,,,7,42,solution found,population_size,10
+puzzle_01,10x10,76,13,memetic,2,1,0.309638,60,610,0,0,,,7,42,solution found,population_size,10
+puzzle_01,10x10,76,13,memetic,3,1,0.240653,46,470,0,0,,,7,42,solution found,population_size,10
+puzzle_01,10x10,76,13,memetic,4,1,0.778885,154,1550,0,0,,,7,42,solution found,population_size,10
+puzzle_01,10x10,76,13,memetic,5,1,0.188839,36,370,0,0,,,7,42,solution found,population_size,10
+puzzle_01,10x10,76,13,memetic,6,1,0.079618,14,150,0,0,,,7,42,solution found,population_size,10
+puzzle_01,10x10,76,13,memetic,7,1,0.217706,42,430,0,0,,,7,42,solution found,population_size,10
+puzzle_01,10x10,76,13,memetic,8,1,0.16828,32,330,0,0,,,7,42,solution found,population_size,10
+puzzle_01,10x10,76,13,memetic,9,1,0.036582,6,70,0,0,,,7,42,solution found,population_size,10
+puzzle_01,10x10,76,13,memetic,10,1,0.623337,122,1230,0,0,,,7,42,solution found,population_size,10
+puzzle_01,10x10,76,13,memetic,1,1,0.209958,12,390,0,0,,,7,42,solution found,population_size,30
+puzzle_01,10x10,76,13,memetic,2,1,0.133977,7,240,0,0,,,7,42,solution found,population_size,30
+puzzle_01,10x10,76,13,memetic,3,1,0.086835,4,150,0,0,,,7,42,solution found,population_size,30
+puzzle_01,10x10,76,13,memetic,4,1,0.054676,2,90,0,0,,,7,42,solution found,population_size,30
+puzzle_01,10x10,76,13,memetic,5,1,0.08758,4,150,0,0,,,7,42,solution found,population_size,30
+puzzle_01,10x10,76,13,memetic,6,1,0.056527,2,90,0,0,,,7,42,solution found,population_size,30
+puzzle_01,10x10,76,13,memetic,7,1,0.055034,2,90,0,0,,,7,42,solution found,population_size,30
+puzzle_01,10x10,76,13,memetic,8,1,0.054712,2,90,0,0,,,7,42,solution found,population_size,30
+puzzle_01,10x10,76,13,memetic,9,1,0.099822,5,180,0,0,,,7,42,solution found,population_size,30
+puzzle_01,10x10,76,13,memetic,10,1,0.083779,4,150,0,0,,,7,42,solution found,population_size,30
+puzzle_01,10x10,76,13,memetic,1,1,0.075204,1,120,0,0,,,7,42,solution found,population_size,60
+puzzle_01,10x10,76,13,memetic,2,1,0.111911,2,180,0,0,,,7,42,solution found,population_size,60
+puzzle_01,10x10,76,13,memetic,3,1,0.077788,1,120,0,0,,,7,42,solution found,population_size,60
+puzzle_01,10x10,76,13,memetic,4,1,0.078281,1,120,0,0,,,7,42,solution found,population_size,60
+puzzle_01,10x10,76,13,memetic,5,1,0.143321,3,240,0,0,,,7,42,solution found,population_size,60
+puzzle_01,10x10,76,13,memetic,6,1,0.140557,3,240,0,0,,,7,42,solution found,population_size,60
+puzzle_01,10x10,76,13,memetic,7,1,0.17628,4,300,0,0,,,7,42,solution found,population_size,60
+puzzle_01,10x10,76,13,memetic,8,1,0.237081,6,420,0,0,,,7,42,solution found,population_size,60
+puzzle_01,10x10,76,13,memetic,9,1,0.139237,3,240,0,0,,,7,42,solution found,population_size,60
+puzzle_01,10x10,76,13,memetic,10,1,0.141807,3,240,0,0,,,7,42,solution found,population_size,60
+puzzle_01,10x10,76,13,memetic,1,1,0.166561,12,390,0,0,,,7,42,solution found,repair_rounds,1
+puzzle_01,10x10,76,13,memetic,2,1,0.104554,7,240,0,0,,,7,42,solution found,repair_rounds,1
+puzzle_01,10x10,76,13,memetic,3,1,0.067241,4,150,0,0,,,7,42,solution found,repair_rounds,1
+puzzle_01,10x10,76,13,memetic,4,1,0.042133,2,90,0,0,,,7,42,solution found,repair_rounds,1
+puzzle_01,10x10,76,13,memetic,5,1,0.067318,4,150,0,0,,,7,42,solution found,repair_rounds,1
+puzzle_01,10x10,76,13,memetic,6,1,0.153608,11,360,0,0,,,7,42,solution found,repair_rounds,1
+puzzle_01,10x10,76,13,memetic,7,1,0.080462,5,180,0,0,,,7,42,solution found,repair_rounds,1
+puzzle_01,10x10,76,13,memetic,8,1,0.04216,2,90,0,0,,,7,42,solution found,repair_rounds,1
+puzzle_01,10x10,76,13,memetic,9,1,0.079161,5,180,0,0,,,7,42,solution found,repair_rounds,1
+puzzle_01,10x10,76,13,memetic,10,1,0.066184,4,150,0,0,,,7,42,solution found,repair_rounds,1
+puzzle_01,10x10,76,13,memetic,1,1,0.21057,12,390,0,0,,,7,42,solution found,repair_rounds,3
+puzzle_01,10x10,76,13,memetic,2,1,0.134961,7,240,0,0,,,7,42,solution found,repair_rounds,3
+puzzle_01,10x10,76,13,memetic,3,1,0.087134,4,150,0,0,,,7,42,solution found,repair_rounds,3
+puzzle_01,10x10,76,13,memetic,4,1,0.05494,2,90,0,0,,,7,42,solution found,repair_rounds,3
+puzzle_01,10x10,76,13,memetic,5,1,0.086988,4,150,0,0,,,7,42,solution found,repair_rounds,3
+puzzle_01,10x10,76,13,memetic,6,1,0.055935,2,90,0,0,,,7,42,solution found,repair_rounds,3
+puzzle_01,10x10,76,13,memetic,7,1,0.055039,2,90,0,0,,,7,42,solution found,repair_rounds,3
+puzzle_01,10x10,76,13,memetic,8,1,0.054732,2,90,0,0,,,7,42,solution found,repair_rounds,3
+puzzle_01,10x10,76,13,memetic,9,1,0.099467,5,180,0,0,,,7,42,solution found,repair_rounds,3
+puzzle_01,10x10,76,13,memetic,10,1,0.083595,4,150,0,0,,,7,42,solution found,repair_rounds,3
+puzzle_01,10x10,76,13,memetic,1,1,0.209965,12,390,0,0,,,7,42,solution found,repair_rounds,5
+puzzle_01,10x10,76,13,memetic,2,1,0.134326,7,240,0,0,,,7,42,solution found,repair_rounds,5
+puzzle_01,10x10,76,13,memetic,3,1,0.086751,4,150,0,0,,,7,42,solution found,repair_rounds,5
+puzzle_01,10x10,76,13,memetic,4,1,0.054544,2,90,0,0,,,7,42,solution found,repair_rounds,5
+puzzle_01,10x10,76,13,memetic,5,1,0.086498,4,150,0,0,,,7,42,solution found,repair_rounds,5
+puzzle_01,10x10,76,13,memetic,6,1,0.055684,2,90,0,0,,,7,42,solution found,repair_rounds,5
+puzzle_01,10x10,76,13,memetic,7,1,0.055569,2,90,0,0,,,7,42,solution found,repair_rounds,5
+puzzle_01,10x10,76,13,memetic,8,1,0.056523,2,90,0,0,,,7,42,solution found,repair_rounds,5
+puzzle_01,10x10,76,13,memetic,9,1,0.100423,5,180,0,0,,,7,42,solution found,repair_rounds,5
+puzzle_01,10x10,76,13,memetic,10,1,0.083926,4,150,0,0,,,7,42,solution found,repair_rounds,5

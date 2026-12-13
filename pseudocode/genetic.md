@@ -46,18 +46,18 @@ UNIFORM_CROSSOVER(A, B): (crossover="uniform")
 
 MUTATE(genes):
     for each gene:
-        if 1: set to 0 with probability remove_rate (5%)
-        if 0: set to 1 with probability add_rate   (1%)
+        if 1: set to 0 with probability remove_rate (2%)
+        if 0: set to 1 with probability add_rate   (0.5%)
 ```
 
 ## Main loop
 
 ```
 GA(board):
-    population <- 50 random chromosomes (population_size)
+    population <- 150 random chromosomes (population_size)
     score every individual
     best <- the fittest
-    for generation 1 .. 500, while FITNESS(best) > 0:
+    for generation 1 .. 1500, while FITNESS(best) > 0:
         next <- copies of the 2 fittest (elitism: best never gets worse)
         while next is not full:
             A, B <- TOURNAMENT_SELECT twice
@@ -69,7 +69,18 @@ GA(board):
     return best
 ```
 
-## Parameter notes (measured on puzzle_01, 6 seeds, 500 generations)
+## Default tuning (3 puzzles of 10x10: puzzle_01, gen_10x10_s1, gen_10x10_s3; 5 seeds each)
+
+| Population / add / remove / generations | Solved | Time per run |
+|-----------------------------------------|--------|--------------|
+| 50 / 1% / 5% / 500 (old default)        | 2/15   | ~4 s         |
+| 150 / 0.5% / 2% / 1500 (default)        | 4/15   | ~35 s        |
+| 200 / 0.3% / 1% / 2000                  | 4/15   | ~55 s        |
+
+The last row solved gen_10x10_s3 more often but none of puzzle_01 or
+gen_10x10_s1: too little mutation, the population loses diversity.
+
+## Earlier parameter notes (puzzle_01, 6 seeds, 500 generations, old population 50)
 
 | Setting                          | Solved | Best fitness (median) |
 |----------------------------------|--------|-----------------------|

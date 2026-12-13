@@ -1,0 +1,14 @@
+graph G {
+  rankdir=LR; dpi=200; nodesep=0.22; ranksep=0.9;
+  node [fontname="Arial", fontsize=10];
+  user [label="User", shape=none, image="", fontsize=11, label="&#9786;\nUser"];
+  subgraph cluster_sys { label="Akari Solver (dashboard + CLI)"; fontname="Arial"; fontsize=11; style="rounded"; color="#888888";
+    node [shape=ellipse, style=filled, fillcolor="#f2f2f2", color="#888888"];
+    u1 [label="Choose a puzzle"]; u2 [label="Generate a random puzzle"];
+    u3 [label="Choose algorithm(s)\nand parameters"]; u4 [label="Run one algorithm"];
+    u5 [label="Compare two algorithms\nside by side"]; u6 [label="Pause / resume / stop a run"];
+    u7 [label="Replay the solve step by step"]; u8 [label="View result: time, iterations,\nfitness, violations"];
+    u9 [label="View / clear session history"]; u10 [label="Export solution PNG (CLI)"];
+  }
+  user -- u1; user -- u2; user -- u3; user -- u4; user -- u5; user -- u6; user -- u7; user -- u8; user -- u9; user -- u10;
+}
