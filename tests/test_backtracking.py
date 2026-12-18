@@ -1,9 +1,4 @@
-"""
-Tests for the Backtracking category and the search checks it relies on
-(validator.number_still_possible / broken_number_near). Run with:
 
-    python -m unittest discover -s tests -t . -v
-"""
 
 import unittest
 from pathlib import Path

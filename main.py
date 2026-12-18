@@ -1,13 +1,4 @@
-"""
-Akari Puzzle Solver - command-line entry point.
 
-    python main.py list                                   # registered algorithms
-    python main.py run memetic                            # run on puzzles/puzzle_01.txt
-    python main.py run backtracking -p puzzles/puzzle_01.txt --png out.png
-    python main.py generate                               # random size puzzle
-    python main.py generate --rows 10 --cols 12 --seed 7 --out puzzles/puzzle_03
-    python main.py dashboard [--port 8000]                # web dashboard
-"""
 
 import argparse
 import sys

@@ -1,9 +1,3 @@
-"""
-Tests for the Genetic Algorithm (src/genetic_algorithm.py) and the validator
-helpers it uses (overloaded_segments, bulb_would_overfill). Run with:
-
-    python -m unittest discover -s tests -t . -v
-"""
 
 import unittest
 from pathlib import Path

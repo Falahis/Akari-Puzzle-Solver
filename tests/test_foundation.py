@@ -1,9 +1,4 @@
-"""
-Tests for the shared foundation: encoding, board, validator, registry,
-recorder and runner.  Run with:
 
-    python -m unittest discover -s tests -v
-"""
 
 import unittest
 from pathlib import Path

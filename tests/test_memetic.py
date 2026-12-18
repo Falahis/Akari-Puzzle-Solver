@@ -1,9 +1,4 @@
-"""
-Tests for the Memetic Algorithm (src/memetic_algorithm.py): fixed-cell
-deduction, deterministic repair, and full runs. Run with:
 
-    python -m unittest discover -s tests -t . -v
-"""
 
 import unittest
 from pathlib import Path

@@ -1,9 +1,3 @@
-"""
-Tests for pausing / stopping a running algorithm (src/recorder.RunControl,
-used through src/runner.run_algorithm(control=...)). Run with:
-
-    python -m unittest discover -s tests -t . -v
-"""
 
 import threading
 import time

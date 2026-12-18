@@ -1,15 +1,4 @@
-"""
-Phase 7: turn the CSVs of experiments/comparison.py into summary tables and
-plots (results/). Run after the comparison:
 
-    python -m experiments.results
-
-Outputs:
-    results/summary.csv          per puzzle x algorithm: success rate, times,
-                                 iterations, final violations
-    results/param_summary.csv    per parameter setting (puzzle_01)
-    results/plots/*.png          figures used in the report
-"""
 
 from __future__ import annotations
 

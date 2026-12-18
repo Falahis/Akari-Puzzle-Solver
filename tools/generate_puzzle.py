@@ -1,12 +1,4 @@
-"""Generate a solvable Akari puzzle (several solutions allowed).
 
-    python tools/generate_puzzle.py ROWS COLS SEED OUT_STEM [BLACK_RATE] [NUMBER_RATE]
-    python tools/generate_puzzle.py 14 14 2 puzzles/puzzle_02 0.25 0.7   # puzzle_02
-
-Kept for the command above; the logic lives in src/generator.py (see there
-for how it works). `python main.py generate` does the same with optional
-arguments, including a random size, and without symmetry.
-"""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))

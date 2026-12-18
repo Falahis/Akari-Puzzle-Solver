@@ -1,21 +1,4 @@
-"""
-Phase 7 experiments: run Backtracking, the GA and the MA on the same test
-puzzles under the same conditions and save one CSV row per run.
 
-    python -m experiments.comparison            # full set (about 10 minutes)
-    python -m experiments.comparison --quick    # 2 seeds, small puzzles only
-
-Outputs (results/):
-    runs.csv           main comparison: every algorithm x puzzle x seed
-    convergence.csv    best fitness per generation for every GA / MA run
-    param_study.csv    GA / MA parameter variations on puzzle_01
-
-Conditions shared by every run: same Board object per puzzle, same
-validator (src/runner.py judges every final state), no recording
-(NullRecorder), wall-clock time of the solve call only. Budgets keep runs
-finite: Backtracking max_nodes=1,000,000; GA 1500 generations (its default);
-MA 1000 generations (its default is no limit).
-"""
 
 from __future__ import annotations
 

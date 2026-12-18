@@ -1,12 +1,4 @@
-"""
-First-run setup for a fresh clone, standard library only.
 
-main.py calls ensure_environment() before importing anything from src/.
-If numpy, matplotlib and pandas already import, it does nothing. Otherwise
-it creates .venv next to this file (if missing), installs requirements.txt
-into it, and re-runs the same command with the venv's Python, so that
-`python main.py dashboard` works straight after `git clone`.
-"""
 
 from __future__ import annotations
 

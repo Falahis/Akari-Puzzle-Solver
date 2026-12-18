@@ -1,9 +1,3 @@
-"""
-Tests for the random puzzle generator (src/generator.py) and the
-dashboard's in-memory generated puzzles. Run with:
-
-    python -m unittest discover -s tests -t . -v
-"""
 
 import tempfile
 import unittest
