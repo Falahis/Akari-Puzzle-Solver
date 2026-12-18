@@ -1,25 +1,4 @@
-"""
-Cell encoding shared by every part of the project.
 
-A board *state* is a 2-D NumPy array of small signed integers (int8, one byte
-per cell). Every algorithm reads and writes states using ONLY these codes.
-
-    0..4  numbered black cell  (exactly N bulbs must touch it orthogonally)
-    -1    black cell with no number (just a wall)
-    -2    empty white cell      (no bulb, not lit)
-    -3    illuminated white cell (no bulb, lit by at least one bulb)
-    -4    white cell holding a bulb (a bulb cell also counts as lit)
-
-Useful properties of this layout:
-    * value >= -1  -> black cell  (blocks light, can never hold a bulb)
-    * value <= -2  -> white cell  (can be EMPTY, LIT or BULB)
-    * value >= 0   -> numbered black cell, the value IS the constraint
-    * placing a bulb on a LIT cell means another bulb already sees it,
-      so "state[r, c] == EMPTY" is a fast "no conflict here" test.
-
-Black cells never change during solving; only white cells move between
-EMPTY / LIT / BULB.
-"""
 
 import numpy as np
 

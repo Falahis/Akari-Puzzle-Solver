@@ -1,13 +1,4 @@
-"""
-Centralized validation engine: the single source of truth for the Akari rules.
 
-Every algorithm (and the dashboard) judges a state with these functions.
-Do not re-implement rule checks inside an algorithm: call these, or extend
-them here.
-
-Only bulb positions matter for validation. Illumination is recomputed from
-the bulbs, so a state with stale LIT/EMPTY codes is still judged correctly.
-"""
 
 from __future__ import annotations
 

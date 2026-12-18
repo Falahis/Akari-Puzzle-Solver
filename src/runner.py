@@ -1,8 +1,4 @@
-"""
-Runs one registered algorithm on one board: times it, validates the result
-and packages everything into a RunResult (used by CLI, dashboard and the
-experiments scripts).
-"""
+
 
 from __future__ import annotations
 

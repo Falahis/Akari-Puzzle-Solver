@@ -1,10 +1,5 @@
-"""
-Static (matplotlib) pictures of a board state, for reports and the final
-presentation. The interactive step-by-step view lives in dashboard/.
 
-Colours match the dashboard: black cells dark, lit cells yellow, bulbs as
-orange discs, violations (from a ValidationReport) outlined in red.
-"""
+
 
 from __future__ import annotations
 

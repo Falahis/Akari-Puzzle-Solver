@@ -1,27 +1,4 @@
-"""
-Random puzzle generator, "solution first".
 
-Instead of placing numbers and hoping they can be satisfied, the generator
-builds a solved board first and reads the numbers off it:
-
-1. walls    random black cells: each cell is black with probability
-            `black_rate`, independently (no symmetry). symmetric=True
-            mirrors them through the centre instead; only
-            tools/generate_puzzle.py uses that, to rebuild puzzle_02
-2. solution bulbs on random DARK (unlit) white cells until every white cell
-            is lit. A dark cell is seen by no bulb, so a bulb there can
-            never conflict: this loop always ends in a valid layout,
-            without any search or backtracking
-3. numbers  a random share `number_rate` of the black cells gets the true
-            number of bulbs around it in that layout
-
-Because the numbers come from a real solution, the puzzle is solvable by
-construction (step 2 IS a solution, checked with the validator). It may
-have other solutions too: uniqueness is not checked.
-
-Used by `python main.py generate`, tools/generate_puzzle.py and the
-dashboard's Generate panel.
-"""
 
 from __future__ import annotations
 

@@ -1,18 +1,4 @@
-"""
-Puzzle representation shared by every algorithm.
 
-A `Board` is the *static* puzzle: the size, which cells are black, which are
-numbered, and precomputed geometry (neighbours, line of sight). It never
-changes while solving.
-
-A *state* is a NumPy int8 array (see src/encoding.py) describing one candidate
-configuration of bulbs and lighting. Algorithms create states with
-`board.blank_state()` and modify them with `place_bulb` / `remove_bulb`, which
-keep the LIT cells consistent automatically.
-
-Checking whether a state is a valid solution is NOT done here: that is the job
-of src/validator.py (the single source of truth for the rules).
-"""
 
 from __future__ import annotations
 

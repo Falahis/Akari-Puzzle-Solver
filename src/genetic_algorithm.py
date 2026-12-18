@@ -1,40 +1,4 @@
-"""
-Genetic Algorithm (Phase 4). Pseudocode: pseudocode/genetic.md.
 
-Registered as `genetic` (category "Evolutionary"), so the dashboard and CLI
-can run and compare it with Backtracking and the MA. The MA is built on it:
-`evolve`, `fitness` and the operators below are the MA's GA part.
-
-Chromosome: binary NumPy array, gene i <-> board.white_cells[i] (1 = bulb).
-board.state_from_chromosome / chromosome_from_state convert to and from the
-shared int8 state.
-
-One generation:
-    1. selection   tournament: pick `tournament_size` individuals at random,
-                   the one with the lowest fitness becomes a parent
-    2. crossover   "block" (default): swap a random rectangle of the grid
-                   between the two parents; or "uniform": swap each gene
-                   with probability `swap_rate`
-    3. mutation    each gene flips on its own: a bulb is removed with
-                   probability `remove_rate`, an empty cell gets a bulb with
-                   probability `add_rate`
-    4. evaluation  fitness of every child (lower is better, 0 = solved)
-    The best `elite_count` individuals are copied unchanged into the next
-    generation (elitism), so the best fitness never gets worse.
-
-Fitness (penalties, lower is better), counted with validator helpers:
-    numbered cell     5 per missing bulb, 3 per extra bulb
-    line segment      (bulbs in it - 1) for every row/column run of white
-                      cells holding more than one bulb (3 bulbs in a row -> 2)
-    unlit white cell  1 each
-Fitness 0 <=> the validator accepts the state (no bulbs on black is
-guaranteed by the chromosome, which only covers white cells).
-
-Reuse by the Memetic Algorithm: `evolve(..., improve=f)` calls f(state) on
-every new individual (after mutation) before it is scored. The GA passes
-improve=None; the MA passes its deterministic repair. Everything else
-(selection, crossover, mutation, elitism, stopping) is the same code.
-"""
 
 from __future__ import annotations
 

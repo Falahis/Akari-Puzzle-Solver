@@ -1,27 +1,4 @@
-"""
-Step recorder: captures intermediate states so the dashboard can replay how
-an algorithm reached its answer.
 
-Algorithms call `recorder.snapshot(state, note, **stats)` at interesting
-moments (a bulb placed, a backtrack, the best chromosome of a generation...).
-A snapshot copies the int8 state (rows*cols bytes), so it is cheap, but the
-total is capped: past `max_frames` the recorder keeps every 2nd frame and
-doubles its stride, so long runs (thousands of GA generations) still produce
-an evenly spaced replay of bounded size. The final state is always kept.
-
-Every frame also stores `t`, the seconds since `start()` (called by the
-runner right before it starts its timer), so the dashboard can replay a run
-on a time axis: a frame is shown at the moment the algorithm produced it.
-
-`NullRecorder` has the same interface and records nothing; use it for
-benchmark runs so recording cost does not affect timing.
-
-Pause / stop: a recorder can carry a `RunControl`. Every snapshot() call is
-a checkpoint: while the control is paused, the algorithm waits inside
-snapshot(); after stop(), snapshot() raises RunStopped, which unwinds the
-algorithm (the runner catches it). Algorithms need no code for this, and
-paused time is left out of frame times and of the runner's measured time.
-"""
 
 from __future__ import annotations
 
